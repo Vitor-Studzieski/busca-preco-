@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "@id": "https://www.confianca.com.br/marilia/p/bebida-lactea-uht-chocolate-toddynho-caixa-200ml/208981",
+      "item": {
+        "@type": "Product",
+        "name": "Bebida Láctea Uht Chocolate Toddynho Caixa 200ml",
+        "image": "https://www.confianca.com.br/marilia/ccstore/v1/images/?source=/file/v6572339198031005607/products/208981.1.jpg",
+        "sku": "208981",
+        "offers": {
+          "@type": "Offer",
+          "price": "3.07",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.confianca.com.br/marilia/p/bebida-lactea-uht-chocolate-toddynho-caixa-200ml/208981"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "@id": "https://www.confianca.com.br/marilia/p/bebida-l%C3%A1ctea-uht-chocolate-toddynho-levinho-caixa-200ml/956163",
+      "item": {
+        "@type": "Product",
+        "name": "Bebida Láctea Uht Chocolate Toddynho Levinho Caixa 200ml",
+        "image": "https://www.confianca.com.br/marilia/ccstore/v1/images/?source=/file/v1438556022480227969/products/956163.1.jpg",
+        "sku": "956163",
+        "offers": {
+          "@type": "Offer",
+          "price": "3.07",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.confianca.com.br/marilia/p/bebida-l%C3%A1ctea-uht-chocolate-toddynho-levinho-caixa-200ml/956163"
+        }
+      }
+    }
+  ]
+}

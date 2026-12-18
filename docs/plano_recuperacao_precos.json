@@ -1,0 +1,298 @@
+{
+  "titulo": "Busca-Preço | Recuperar produtos da lista e medir cobertura por filial",
+  "data": "2026-12-18",
+  "escopo": "Plano de implementação. O diagnóstico usou apenas leitura do banco local, do código e das exportações. Nenhum vínculo, preço ou serviço foi alterado.",
+  "objetivo": "Identificar os produtos efetivamente vendidos por cada filial. Recuperar preços com evidência e mostrar as alternativas identificadas separadamente.",
+  "base": {
+    "lista_id": 1,
+    "produtos": 369,
+    "filiais": 6,
+    "pares": 2214,
+    "data_dos_arquivos": "2026-12-17",
+    "criterio": "Um registro por ERP e filial. Os totais descrevem a base anterior e precisam ser recalculados por vigência na execução.",
+    "classificados_exatos": 669,
+    "exatos_com_nome_estrito_e_preco_reconsultado": 586,
+    "exatos_com_nome_a_revisar": 26,
+    "exatos_tauste_sem_revalidacao": 57,
+    "similares_com_preco_do_anuncio_conferido": 338,
+    "registros_com_valor_no_banco": 1007,
+    "sem_valor_na_base": 1207,
+    "meta_por_filial": {
+      "percentual": 80,
+      "minimo_de_369": 296,
+      "uso": "Medir exatos vigentes e, em coluna independente, exatos mais alternativas compatíveis. A meta é uma referência de negócio. Não afrouxar a validação para alcançá-la."
+    },
+    "evidencias": [
+      "outputs/correlacao_llama_2214.csv",
+      "outputs/auditoria_fontes_completa.csv",
+      "outputs/reidentificacao_v7.csv",
+      "PostgreSQL local do Compose, tabelas de catálogo, candidatos e vínculos"
+    ]
+  },
+  "achados": [
+    "No teste de uma célula com similar no banco, price_cell incluiu correlacao_auditada e _serialize_cell omitiu o campo. A tabela depende dele. A soma de 1.007 não comprova visibilidade no navegador.",
+    "Os 895 pares sem valor fora do Tauste têm mais de quatro IDs de candidatos não dispensados por par no banco. O comando do Llama limita as opções a quatro e só busca no catálogo quando a lista existente está vazia.",
+    "Nos cinco mercados com catálogo, 626 dos 895 pares sem valor têm um nome classificado como exato em outra filial. Conferir o nome e a variante antes de usá-los como referência.",
+    "Dos 1.076 classificados como nenhum, 825 já tinham cinco candidatos na exportação v7. Isso mede opções recuperadas, não quantos estão corretos.",
+    "Dos 338 similares, 53 usam 22 URLs repetidas dentro das filiais. Sinalizar colisões para revisão, pois a mesma oferta pode ter sido atribuída a mais de um código ERP.",
+    "O conector da Pompéia devolve disponibilidade vazia e a coleta de similares exige disponível. Há 28 casos da filial com falha agrupada de identidade ou estoque. O motivo individual exige uma nova leitura."
+  ],
+  "lotes_prioritarios": [
+    {
+      "lote": "1_piloto",
+      "pares": 9,
+      "acao": "Reconsultar os IDs do piloto, registrar confirmação ou motivo detalhado de descarte e executar os testes negativos antes de ampliar."
+    },
+    {
+      "lote": "2_revalidar_detalhe",
+      "pares": 62,
+      "acao": "Revisitar 61 sugestões sem valor fora do Tauste e o ERP 68680 do Líder Pompéia, que falhou na auditoria de formato. Testar também a próxima opção compatível se houver falha."
+    },
+    {
+      "lote": "3_buscar_por_referencia",
+      "pares": 597,
+      "acao": "Usar nomes confirmados em outras filiais para ampliar a recuperação dos demais pares. O preço e a disponibilidade são sempre da filial de destino."
+    },
+    {
+      "lote": "4_recuperar_por_atributos",
+      "pares": 227,
+      "acao": "Buscar pelos atributos do ERP e categorias do catálogo. Priorizar a identificação de quem está sem referência em todas as filiais."
+    },
+    {
+      "lote": "5_fonte_pendente",
+      "pares": 312,
+      "acao": "Usar o catálogo autorizado de Marília quando for disponibilizado. Até lá, manter a causa visível e permitir leituras assistidas identificadas por data e fonte."
+    }
+  ],
+  "simulacao": {
+    "metodo": "Cruzar GTIN ou igualdade de termos normalizados, sem depender da ordem, entre o cadastro ou nome de outra filial e o catálogo de destino. Excluir IDs anteriormente dispensados. A coincidência é indício para reconsulta.",
+    "precos_novos_confirmados_nesta_analise": 0,
+    "pares": [
+      {
+        "erp": "233569",
+        "produto": "ESPONJA ACO ASSOLAN 8UN",
+        "filial": "pompeia-l02",
+        "id_candidato": "233569",
+        "candidato": "ESPONJA ACO ASSOLAN C 8UN",
+        "indicios": [
+          "gtin"
+        ],
+        "medida_extraida_igual": false
+      },
+      {
+        "erp": "201521",
+        "produto": "LEITE TP HERCULES INTEG.1L",
+        "filial": "lider-pompeia",
+        "id_candidato": "161583",
+        "candidato": "LEITE LV HERCULES INTEGRAL 1L",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "201521",
+        "produto": "LEITE TP HERCULES INTEG.1L",
+        "filial": "lider-herculandia",
+        "id_candidato": "161583",
+        "candidato": "LEITE LV HERCULES INTEGRAL 1L",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "218134",
+        "produto": "LEITE TP ITAMBE INTEG.1L",
+        "filial": "atacadao-marilia",
+        "id_candidato": "32389",
+        "candidato": "Leite Longa Vida Itambé Integral 1L",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "205231",
+        "produto": "MOLHO TOM.POMAROLA TRAD.SC 300G",
+        "filial": "lider-pompeia",
+        "id_candidato": "155867",
+        "candidato": "MOLHO TOM POMAROLA TRAD 300G",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "205231",
+        "produto": "MOLHO TOM.POMAROLA TRAD.SC 300G",
+        "filial": "lider-herculandia",
+        "id_candidato": "155867",
+        "candidato": "MOLHO TOM POMAROLA TRAD 300G",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "201721",
+        "produto": "REFRIG.COCA 600ML",
+        "filial": "lider-pompeia",
+        "id_candidato": "154607",
+        "candidato": "REFRIGERANTE COCA COLA PET 600ML",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "201721",
+        "produto": "REFRIG.COCA 600ML",
+        "filial": "lider-herculandia",
+        "id_candidato": "154607",
+        "candidato": "REFRIGERANTE COCA COLA PET 600ML",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      },
+      {
+        "erp": "14884",
+        "produto": "REFRIG.SPRITE PET 200ML",
+        "filial": "confianca-marilia",
+        "id_candidato": "1551876",
+        "candidato": "Refrigerante Sprite Pet 200ml",
+        "indicios": [
+          "mesmos_termos"
+        ],
+        "medida_extraida_igual": true
+      }
+    ]
+  },
+  "etapas_de_programacao": [
+    {
+      "fase": 1,
+      "tarefa": "Corrigir a lista e a contagem",
+      "arquivos": [
+        "apps/api/pricing/comparison.py",
+        "apps/api/pricing/views.py",
+        "apps/web/components/price-table.tsx",
+        "apps/api/pricing/reports.py"
+      ],
+      "instrucoes": [
+        "Expor correlacao_auditada em _serialize_cell com ID da oferta, nome, valor, unidade, filial, fonte e instante real de observação.",
+        "Separar auditoria do preço, validação da correspondência e estoque. Aplicar o mesmo prazo de vigência da aplicação aos similares. Se faltar a data da leitura, sinalizar para reconsulta.",
+        "Exibir o exato vigente primeiro. Exibir alternativas compatíveis como similares com nome e medida. Reservar o cálculo de menor preço exato aos exatos disponíveis. Manter o histórico de todas as decisões.",
+        "Validar a resposta autenticada da comparação, os contadores, os filtros e a exportação da lista. Testar um caso com similar válido, um vencido, um incompatível e um com exato e similar juntos."
+      ]
+    },
+    {
+      "fase": 2,
+      "tarefa": "Recuperar candidatos antes de classificá-los",
+      "arquivos": [
+        "apps/api/pricing/catalog_engine.py",
+        "apps/api/pricing/catalog_service.py",
+        "apps/api/pricing/directed_search.py",
+        "apps/api/pricing/management/commands/correlacionar_llama.py"
+      ],
+      "instrucoes": [
+        "Unir a cada rodada catálogo atualizado, candidatos salvos, nomes validados em outras filiais, códigos de barras e nomes anteriores. Retirar opções rejeitadas e deduplicar por filial e identificador.",
+        "Comparar recuperação por GTIN, texto PostgreSQL com trigramas, termos raros e atributos. Avaliar busca semântica como experimento separado e mantê-la apenas se aumentar o acerto em amostra independente.",
+        "Testar até 40 candidatos distintos por par na busca local. Reservar lugar para GTIN coincidente e para opções de fontes diferentes. Comparar com o limite antigo de quatro nas mesmas entradas.",
+        "Retomar a pesquisa quando o primeiro resultado falhar ou a identidade continuar ambígua. Uma nota textual de 85 isolada não resolve o par.",
+        "Consultar primeiro até cinco detalhes plausíveis, depois mais cinco quando a primeira leva falhar e a fonte permitir. Salvar o ponto de retomada para resultados incompletos. Distinguir limites de busca, erro de formato, estoque e falta de fonte."
+      ]
+    },
+    {
+      "fase": 3,
+      "tarefa": "Comparar identidade e apresentação",
+      "arquivos": [
+        "apps/api/pricing/normalization.py",
+        "apps/api/pricing/product_specs.py",
+        "apps/api/pricing/auto_mapping.py"
+      ],
+      "instrucoes": [
+        "Separar o nome do produto dos termos de seção, marca, fabricante e linha. Preservar espécie, corte, sabor, versão, gás, açúcar, lactose, álcool, embalagem retornável e unidade de venda.",
+        "Corrigir a contagem simples. O analisador local interpreta 8UN como quantidade 8 e multiplicador 8, enquanto C 8UN recebe multiplicador 1. Os dois representam oito unidades. Testar também 12 x 350 ml, unidade avulsa, kg, bandeja e caixa.",
+        "Normalizar os GTINs válidos no mesmo formato e tratar conflito de embalagem ou donos diferentes como revisão. Registrar por atributo os dados ausentes e os conflitantes.",
+        "Para hortifrúti, exigir o mesmo produto e unidade compatível. Para carnes, a mesma espécie e corte. Para bebidas, separar versões e apresentações. Manter preço unitário, pacotes, clube e atacado em campos distintos."
+      ]
+    },
+    {
+      "fase": 4,
+      "tarefa": "Usar o Llama para ordenar alternativas viáveis",
+      "instrucoes": [
+        "Mostrar ao modelo o produto solicitado e as opções que passaram pelos filtros de família e finalidade, com atributos e IDs locais. Pedir IDs ordenados ou abstenção e validar a resposta.",
+        "Rejeitar saídas com IDs inexistentes, repetidos ou de outra filial. Tratar erro do modelo separadamente de ausência de candidato.",
+        "Revalidar a alternativa indicada diretamente na loja e tentar a próxima quando o detalhe, a identidade ou o estoque falhar. Separar exato, similar, revisão, sem estoque e fonte indisponível.",
+        "Propagar apenas nomes aprovados como referências. Não copiar preços entre filiais nem transformar sugestões do modelo em exemplos positivos automáticos."
+      ]
+    }
+  ],
+  "filiais": [
+    {
+      "mercado": "pompeia-l02",
+      "sem_valor": 91,
+      "catalogo_local": 5852,
+      "acao": "Revisar a leitura de disponibilidade e os 28 casos agrupados. Comparar SKU e código de barras. Mostrar valor anunciado com estoque desconhecido em coluna própria se a fonte omitir o estoque."
+    },
+    {
+      "mercado": "lider-pompeia",
+      "sem_valor": 192,
+      "catalogo_local": 7724,
+      "acao": "Completar as buscas dirigidas aos itens pendentes. A última sincronização isolada registrou 1.000 IDs do sitemap. Validar o detalhe da loja /1 e revisar colisões de hortifrúti."
+    },
+    {
+      "mercado": "lider-herculandia",
+      "sem_valor": 197,
+      "catalogo_local": 6699,
+      "acao": "Usar títulos e IDs de Pompéia como pistas. Validar cada oferta na loja /2. Reavaliar o ranking depois da indexação."
+    },
+    {
+      "mercado": "confianca-marilia",
+      "sem_valor": 190,
+      "catalogo_local": 16894,
+      "acao": "Ranquear localmente os 16.894 itens do sitemap. Somente 305 contêm preço de busca no índice consultado. Abrir os detalhes públicos permitidos de Marília priorizando os melhores candidatos. Evitar rotas vedadas."
+    },
+    {
+      "mercado": "atacadao-marilia",
+      "sem_valor": 225,
+      "catalogo_local": 7860,
+      "acao": "Reordenar por produto, marca e medida. Conferir vendedor regional, SKU, estoque, preço avulso e desconto por quantidade. O índice tem 740 IDs com GTIN."
+    },
+    {
+      "mercado": "tauste-marilia",
+      "sem_valor": 312,
+      "catalogo_local": 0,
+      "acao": "Validar o arquivo data/feeds/tauste-marilia.json conforme docs/tauste.md. Reconsultar os 57 históricos assim que a fonte estiver disponível. Evitar contornar bloqueios."
+    }
+  ],
+  "testes_de_rejeicao": [
+    {
+      "erp": "31",
+      "pedido": "Laranja pera kg",
+      "rejeitar": "Alho sem pele kg",
+      "filial": "lider-pompeia"
+    },
+    {
+      "erp": "969",
+      "pedido": "Costela suína kg",
+      "rejeitar": "Costela bovina kg",
+      "filial": "lider-pompeia"
+    },
+    {
+      "erp": "217187",
+      "pedido": "Café torrado e moído 500 g",
+      "rejeitar": "Cevada torrada e moída 500 g",
+      "filial": "lider-pompeia"
+    }
+  ],
+  "aceite": [
+    "Rodar em simulação, preservando preços vigentes, decisões humanas e vínculos anteriores. Informar ganhos, perdas e correções por ERP e filial antes da publicação.",
+    "Testar os nove pares do piloto e rejeitar os três casos incompatíveis. Manter para revisão os casos sem evidência suficiente.",
+    "Montar amostra independente com os achados manuais e URLs de cada filial, sem usar os rótulos de teste para criar aliases. Separar treino e teste por produto. Medir a posição da opção correta entre as primeiras 4, 10 e 40 e a precisão dos exatos e dos similares separadamente.",
+    "Contar uma vez cada ERP por filial, usando 369 como denominador. Conciliar números do banco, resposta da API, tabela e exportação. Relatar a data, os bloqueios e o motivo de cada preço pendente.",
+    "Registrar a filial, o ID, a origem e o horário real da leitura. Respeitar as rotas públicas permitidas, a cadência por host e as pausas de acesso. Distinguir busca incompleta de ausência de produto."
+  ],
+  "fila": "../outputs/fila_proposta_1207.json"
+}

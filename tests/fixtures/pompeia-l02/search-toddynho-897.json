@@ -1,0 +1,48 @@
+{
+  "cod": 100,
+  "msg": "success on return products.",
+  "return": {
+    "products": [
+      {
+        "sku": 201792,
+        "barcode": "7894321722016",
+        "is_controlled_sale": 1,
+        "is_kg": 0,
+        "imghash": "b5d12ad17014f2a61e471b2ce0b1e85da48bedb39",
+        "catid": 16,
+        "subcatid": 2,
+        "name": "ACHOCOLATADO TODDYNHO 200ML",
+        "price": 3.25,
+        "limit_quantity": 1014,
+        "cfg": {
+          "net_weight": 0.0,
+          "minimum_amount": 1.0,
+          "fractional_amount": 1.0
+        },
+        "is_sale": 1,
+        "offer": null
+      },
+      {
+        "sku": 191081,
+        "barcode": "7894321242521",
+        "is_controlled_sale": 1,
+        "is_kg": 0,
+        "imghash": "a4c07187a9a3a17b535a4263c3ff4602ff9a2d1dc",
+        "catid": 16,
+        "subcatid": 2,
+        "name": "ACHOC.TODDYNHO LEVINHO 200ML",
+        "price": 3.25,
+        "limit_quantity": 183,
+        "cfg": {
+          "net_weight": 0.0,
+          "minimum_amount": 1.0,
+          "fractional_amount": 1.0
+        },
+        "is_sale": 1,
+        "offer": null
+      }
+    ],
+    "offers_elf": []
+  },
+  "error": null
+}

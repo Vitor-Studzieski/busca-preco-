@@ -1,0 +1,366 @@
+{
+  "data": {
+    "search": {
+      "searchId": "31892a4fda0846ce968dc4acd286287a",
+      "products": {
+        "pageInfo": {
+          "totalCount": 30
+        },
+        "edges": [
+          {
+            "node": {
+              "id": "23204",
+              "slug": "bebida-lactea-toddynho-chocolate-14595-23204",
+              "sku": "23204",
+              "measurementUnit": "un",
+              "unitMultiplier": 1,
+              "properties": [
+                {
+                  "originalName": "sellerId",
+                  "name": "sellerId",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "brand": {
+                "brandName": "Toddynho",
+                "name": "Toddynho"
+              },
+              "name": "Bebida Láctea Toddynho Chocolate 200ml",
+              "gtin": "14595985",
+              "isVariantOf": {
+                "productGroupID": "23204",
+                "name": "Bebida Láctea Toddynho Chocolate 200ml"
+              },
+              "image": [
+                {
+                  "url": "https://atacadaobr.vtexassets.com/arquivos/ids/2237159/g.jpg.jpg?v=639287915981470000",
+                  "alternateName": ""
+                }
+              ],
+              "offers": {
+                "highPrice": 2.99,
+                "lowPrice": 2.79,
+                "precoExclusivoEcom": false,
+                "offers": [
+                  {
+                    "price": 2.99,
+                    "listPrice": 2.99,
+                    "quantity": 1,
+                    "minQuantity": 1,
+                    "unitPerBox": 27,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  },
+                  {
+                    "price": 2.79,
+                    "listPrice": 2.79,
+                    "quantity": 1,
+                    "minQuantity": 3,
+                    "unitPerBox": 27,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  }
+                ]
+              },
+              "breadcrumbList": {
+                "itemListElement": [
+                  {
+                    "item": "/frios-e-congelados/",
+                    "name": "Frios e congelados",
+                    "position": 1
+                  },
+                  {
+                    "item": "/frios-e-congelados/lacteos/",
+                    "name": "Lácteos",
+                    "position": 2
+                  },
+                  {
+                    "item": "/frios-e-congelados/lacteos/bebida-lactea/",
+                    "name": "Bebida láctea",
+                    "position": 3
+                  },
+                  {
+                    "item": "/bebida-lactea-toddynho-chocolate-14595-23204/p",
+                    "name": "Bebida Láctea Toddynho Chocolate 200ml",
+                    "position": 4
+                  }
+                ],
+                "numberOfItems": 3
+              },
+              "sellers": [
+                {
+                  "commertialOffer": {
+                    "discountHighlights": []
+                  }
+                }
+              ],
+              "productClusters": [
+                {
+                  "id": "153",
+                  "name": "Volta as Aulas"
+                },
+                {
+                  "id": "179",
+                  "name": "Marcas"
+                },
+                {
+                  "id": "312",
+                  "name": "allProducts"
+                },
+                {
+                  "id": "318",
+                  "name": "Estoque"
+                },
+                {
+                  "id": "383",
+                  "name": "Catalogo"
+                }
+              ],
+              "additionalProperty": []
+            }
+          },
+          {
+            "node": {
+              "id": "1410",
+              "slug": "achocolatado-em-po-toddy-23407-1410",
+              "sku": "1410",
+              "measurementUnit": "un",
+              "unitMultiplier": 1,
+              "properties": [
+                {
+                  "originalName": "sellerId",
+                  "name": "sellerId",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "brand": {
+                "brandName": "Toddy",
+                "name": "Toddy"
+              },
+              "name": "Achocolatado em Pó Toddy 200g",
+              "gtin": "23407992",
+              "isVariantOf": {
+                "productGroupID": "1410",
+                "name": "Achocolatado em Pó Toddy 200g"
+              },
+              "image": [
+                {
+                  "url": "https://atacadaobr.vtexassets.com/arquivos/ids/2240894/g.jpg.jpg?v=639287941505070000",
+                  "alternateName": ""
+                }
+              ],
+              "offers": {
+                "highPrice": 6.65,
+                "lowPrice": 6.25,
+                "precoExclusivoEcom": false,
+                "offers": [
+                  {
+                    "price": 6.65,
+                    "listPrice": 6.65,
+                    "quantity": 1,
+                    "minQuantity": 1,
+                    "unitPerBox": 24,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  },
+                  {
+                    "price": 6.25,
+                    "listPrice": 6.25,
+                    "quantity": 1,
+                    "minQuantity": 3,
+                    "unitPerBox": 24,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  }
+                ]
+              },
+              "breadcrumbList": {
+                "itemListElement": [
+                  {
+                    "item": "/mercearia/",
+                    "name": "Mercearia",
+                    "position": 1
+                  },
+                  {
+                    "item": "/mercearia/cafes-chas-e-achocolatados/",
+                    "name": "Cafés, chás e achocolatados",
+                    "position": 2
+                  },
+                  {
+                    "item": "/mercearia/cafes-chas-e-achocolatados/achocolatado-em-po/",
+                    "name": "Achocolatado em pó",
+                    "position": 3
+                  },
+                  {
+                    "item": "/achocolatado-em-po-toddy-23407-1410/p",
+                    "name": "Achocolatado em Pó Toddy 200g",
+                    "position": 4
+                  }
+                ],
+                "numberOfItems": 3
+              },
+              "sellers": [
+                {
+                  "commertialOffer": {
+                    "discountHighlights": []
+                  }
+                }
+              ],
+              "productClusters": [
+                {
+                  "id": "149",
+                  "name": "Fim de Ano"
+                },
+                {
+                  "id": "205",
+                  "name": "Cafés, Chás e Achocolatados"
+                },
+                {
+                  "id": "312",
+                  "name": "allProducts"
+                },
+                {
+                  "id": "318",
+                  "name": "Estoque"
+                },
+                {
+                  "id": "330",
+                  "name": "Café da Manhã"
+                },
+                {
+                  "id": "383",
+                  "name": "Catalogo"
+                }
+              ],
+              "additionalProperty": []
+            }
+          },
+          {
+            "node": {
+              "id": "22619",
+              "slug": "bebida-lactea-mocoquinha-chocolate-65127-22619",
+              "sku": "22619",
+              "measurementUnit": "un",
+              "unitMultiplier": 1,
+              "properties": [
+                {
+                  "originalName": "sellerId",
+                  "name": "sellerId",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "brand": {
+                "brandName": "Mocoquinha",
+                "name": "Mocoquinha"
+              },
+              "name": "Bebida Láctea Mocoquinha Chocolate 200ml",
+              "gtin": "65127985",
+              "isVariantOf": {
+                "productGroupID": "22619",
+                "name": "Bebida Láctea Mocoquinha Chocolate 200ml"
+              },
+              "image": [
+                {
+                  "url": "https://atacadaobr.vtexassets.com/arquivos/ids/2257436/g.jpg.png?v=639288071399200000",
+                  "alternateName": ""
+                }
+              ],
+              "offers": {
+                "highPrice": 1.69,
+                "lowPrice": 1.55,
+                "precoExclusivoEcom": false,
+                "offers": [
+                  {
+                    "price": 1.69,
+                    "listPrice": 1.69,
+                    "quantity": 1,
+                    "minQuantity": 1,
+                    "unitPerBox": 27,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  },
+                  {
+                    "price": 1.55,
+                    "listPrice": 1.55,
+                    "quantity": 1,
+                    "minQuantity": 3,
+                    "unitPerBox": 27,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  }
+                ]
+              },
+              "breadcrumbList": {
+                "itemListElement": [
+                  {
+                    "item": "/frios-e-congelados/",
+                    "name": "Frios e congelados",
+                    "position": 1
+                  },
+                  {
+                    "item": "/frios-e-congelados/lacteos/",
+                    "name": "Lácteos",
+                    "position": 2
+                  },
+                  {
+                    "item": "/frios-e-congelados/lacteos/bebida-lactea/",
+                    "name": "Bebida láctea",
+                    "position": 3
+                  },
+                  {
+                    "item": "/bebida-lactea-mocoquinha-chocolate-65127-22619/p",
+                    "name": "Bebida Láctea Mocoquinha Chocolate 200ml",
+                    "position": 4
+                  }
+                ],
+                "numberOfItems": 3
+              },
+              "sellers": [
+                {
+                  "commertialOffer": {
+                    "discountHighlights": []
+                  }
+                }
+              ],
+              "productClusters": [
+                {
+                  "id": "153",
+                  "name": "Volta as Aulas"
+                },
+                {
+                  "id": "312",
+                  "name": "allProducts"
+                },
+                {
+                  "id": "318",
+                  "name": "Estoque"
+                },
+                {
+                  "id": "361",
+                  "name": "Final de Semana do Consumidor"
+                },
+                {
+                  "id": "383",
+                  "name": "Catalogo"
+                }
+              ],
+              "additionalProperty": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}

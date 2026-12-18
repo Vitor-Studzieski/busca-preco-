@@ -1,0 +1,5 @@
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr-por tesseract-ocr poppler-utils && rm -rf /var/lib/apt/lists/*
+COPY infra/read_offers.py /read.py
+USER 65534
+CMD ["python","-u","/read.py"]

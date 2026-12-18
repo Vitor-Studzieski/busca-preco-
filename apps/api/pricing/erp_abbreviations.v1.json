@@ -1,0 +1,217 @@
+{
+  "achoc": {
+    "expansion": "achocolatado",
+    "source": "erp_lista_369",
+    "example": "ACHOC.TODDYNHO 200ML"
+  },
+  "bdj": {
+    "expansion": "bandeja",
+    "source": "erp_lista_369",
+    "example": "FLV MILHO VERDE BDJ 600G"
+  },
+  "beb": {
+    "expansion": "bebida",
+    "source": "erp_lista_369",
+    "example": "BEB.LACT.CAROLINA POLPA MORANGO 510G"
+  },
+  "bisc": {
+    "expansion": "biscoito",
+    "source": "erp_lista_369",
+    "example": "BISC.MARILAN AGUA/SAL 300G"
+  },
+  "cerv": {
+    "expansion": "cerveja",
+    "source": "erp_lista_369",
+    "example": "CERV.AMSTEL LT 350ML"
+  },
+  "chicle": {
+    "expansion": "chiclete",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "choc": {
+    "expansion": "chocolate",
+    "source": "erp_lista_369",
+    "example": "BISC.NESTLE PASSAT.RECH.CHOC.130G"
+  },
+  "conc": {
+    "expansion": "concentrado",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "cr": {
+    "expansion": "creme",
+    "source": "erp_lista_369",
+    "example": "CR.DE LEITE ITAMBE LEVISSIMO TP 200G"
+  },
+  "cx": {
+    "expansion": "caixa",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "desn": {
+    "expansion": "desnatado",
+    "source": "erp_lista_369",
+    "example": "LEITE TP HERCULES S.DESN.1L"
+  },
+  "detg": {
+    "expansion": "detergente",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "emp": {
+    "expansion": "emporio",
+    "source": "erp_lista_369",
+    "example": "ARROZ T-1 EMP.SAO JOAO 5KG"
+  },
+  "ext": {
+    "expansion": "extrato",
+    "source": "erp_lista_369",
+    "example": "EXT.TOM.FUGINI SC 300G"
+  },
+  "fat": {
+    "expansion": "fatiado",
+    "source": "erp_lista_369",
+    "example": "APRESUNTADO AURORA FAT.KG"
+  },
+  "ferm": {
+    "expansion": "fermentado",
+    "source": "erp_lista_369",
+    "example": "FERM.BIOLOG.D.BENTA FERMIX 10G"
+  },
+  "fgo": {
+    "expansion": "frango",
+    "source": "erp_lista_369",
+    "example": "FGO CORTES ASA GRANEL KG"
+  },
+  "flv": {
+    "expansion": "hortifruti",
+    "source": "erp_lista_369",
+    "example": "FLV AB.CABOTIAN PIC.AGRODIM HORT.400G"
+  },
+  "gfa": {
+    "expansion": "garrafa",
+    "source": "erp_lista_369",
+    "example": "CERV.ANTARCT.GFA 300ML RETORNAVEL"
+  },
+  "grf": {
+    "expansion": "garrafa",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "hig": {
+    "expansion": "higienico",
+    "source": "erp_lista_369",
+    "example": "FLV ALFACE AMERICANA HIG.AGRODIM HORT.150G"
+  },
+  "inst": {
+    "expansion": "instantaneo",
+    "source": "erp_lista_369",
+    "example": "LEITE PO PIRACANJUBA INT.INST.400G"
+  },
+  "int": {
+    "expansion": "integral",
+    "source": "erp_lista_369",
+    "example": "LEITE PO PIRACANJUBA INT.400G"
+  },
+  "integ": {
+    "expansion": "integral",
+    "source": "erp_lista_369",
+    "example": "LEITE TP HERCULES INTEG.1L"
+  },
+  "lac": {
+    "expansion": "lactea",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "lact": {
+    "expansion": "lactose",
+    "source": "erp_lista_369",
+    "example": "BEB.LACT.CAROLINA POLPA MORANGO 510G"
+  },
+  "lt": {
+    "expansion": "lata",
+    "source": "erp_lista_369",
+    "example": "CERV.AMSTEL LT 350ML"
+  },
+  "lta": {
+    "expansion": "lata",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "lv": {
+    "expansion": "longa vida",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "min": {
+    "expansion": "mineral",
+    "source": "erp_lista_369",
+    "example": "AGUA MIN.CRYSTAL 1,5L"
+  },
+  "pct": {
+    "expansion": "pacote",
+    "source": "erp_lista_369",
+    "example": "CARVAO ORIENTE PCT 3KG"
+  },
+  "pt": {
+    "expansion": "pote",
+    "source": "erp_lista_369",
+    "example": "MANTEIGA AVIACAO PT C/SAL 200G"
+  },
+  "qjo": {
+    "expansion": "queijo",
+    "source": "erp_lista_369",
+    "example": "QJO MUSSARELA DAVACA FAT.KG"
+  },
+  "refri": {
+    "expansion": "refrigerante",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "refrig": {
+    "expansion": "refrigerante",
+    "source": "erp_lista_369",
+    "example": "REFRIG.ANT.GUARANA 200ML"
+  },
+  "sachet": {
+    "expansion": "sache",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "sc": {
+    "expansion": "sache",
+    "source": "erp_lista_369",
+    "example": "AZEITONA V.FERTIL FAT.SC 120G"
+  },
+  "tom": {
+    "expansion": "tomate",
+    "source": "erp_lista_369",
+    "example": "EXT.TOM.FUGINI SC 300G"
+  },
+  "tp": {
+    "expansion": "tipo",
+    "source": "erp_lista_369",
+    "example": "CR.DE LEITE ITAMBE LEVISSIMO TP 200G"
+  },
+  "trad": {
+    "expansion": "tradicional",
+    "source": "erp_lista_369",
+    "example": "CAFE 3 CORACOES TRAD.LV500 PG475G"
+  },
+  "tradic": {
+    "expansion": "tradicional",
+    "source": "erp_lista_369",
+    "example": "BATATA PALHA ZILIO TRADIC.100G"
+  },
+  "uht": {
+    "expansion": "longa vida",
+    "source": "dicionario_existente",
+    "example": ""
+  },
+  "vd": {
+    "expansion": "vidro",
+    "source": "erp_lista_369",
+    "example": "AZEITE ANDORINHA E.VIRGEM VD 500ML"
+  }
+}

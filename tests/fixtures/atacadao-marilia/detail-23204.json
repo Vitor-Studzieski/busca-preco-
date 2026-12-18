@@ -1,0 +1,130 @@
+{
+  "data": {
+    "search": {
+      "searchId": "808d3d1688f747d49c0d03bdbc4b3df8",
+      "products": {
+        "pageInfo": {
+          "totalCount": 1
+        },
+        "edges": [
+          {
+            "node": {
+              "id": "23204",
+              "slug": "bebida-lactea-toddynho-chocolate-14595-23204",
+              "sku": "23204",
+              "measurementUnit": "un",
+              "unitMultiplier": 1,
+              "properties": [
+                {
+                  "originalName": "sellerId",
+                  "name": "sellerId",
+                  "values": [
+                    "1"
+                  ]
+                }
+              ],
+              "brand": {
+                "brandName": "Toddynho",
+                "name": "Toddynho"
+              },
+              "name": "Bebida Láctea Toddynho Chocolate 200ml",
+              "gtin": "14595985",
+              "isVariantOf": {
+                "productGroupID": "23204",
+                "name": "Bebida Láctea Toddynho Chocolate 200ml"
+              },
+              "image": [
+                {
+                  "url": "https://atacadaobr.vtexassets.com/arquivos/ids/2237159/g.jpg.jpg?v=639287915981470000",
+                  "alternateName": ""
+                }
+              ],
+              "offers": {
+                "highPrice": 2.99,
+                "lowPrice": 2.79,
+                "precoExclusivoEcom": false,
+                "offers": [
+                  {
+                    "price": 2.99,
+                    "listPrice": 2.99,
+                    "quantity": 1,
+                    "minQuantity": 1,
+                    "unitPerBox": 27,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  },
+                  {
+                    "price": 2.79,
+                    "listPrice": 2.79,
+                    "quantity": 1,
+                    "minQuantity": 3,
+                    "unitPerBox": 27,
+                    "seller": {
+                      "identifier": "atacadaobr630"
+                    }
+                  }
+                ]
+              },
+              "breadcrumbList": {
+                "itemListElement": [
+                  {
+                    "item": "/frios-e-congelados/",
+                    "name": "Frios e congelados",
+                    "position": 1
+                  },
+                  {
+                    "item": "/frios-e-congelados/lacteos/",
+                    "name": "Lácteos",
+                    "position": 2
+                  },
+                  {
+                    "item": "/frios-e-congelados/lacteos/bebida-lactea/",
+                    "name": "Bebida láctea",
+                    "position": 3
+                  },
+                  {
+                    "item": "/bebida-lactea-toddynho-chocolate-14595-23204/p",
+                    "name": "Bebida Láctea Toddynho Chocolate 200ml",
+                    "position": 4
+                  }
+                ],
+                "numberOfItems": 3
+              },
+              "sellers": [
+                {
+                  "commertialOffer": {
+                    "discountHighlights": []
+                  }
+                }
+              ],
+              "productClusters": [
+                {
+                  "id": "153",
+                  "name": "Volta as Aulas"
+                },
+                {
+                  "id": "179",
+                  "name": "Marcas"
+                },
+                {
+                  "id": "312",
+                  "name": "allProducts"
+                },
+                {
+                  "id": "318",
+                  "name": "Estoque"
+                },
+                {
+                  "id": "383",
+                  "name": "Catalogo"
+                }
+              ],
+              "additionalProperty": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}

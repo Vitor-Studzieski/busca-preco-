@@ -1,0 +1,24 @@
+{
+  "name": "busca-preco",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/api-client"
+  ],
+  "scripts": {
+    "web:dev": "npm run dev --workspace @busca-preco/web",
+    "web:build": "npm run build --workspace @busca-preco/web",
+    "web:lint": "npm run lint --workspace @busca-preco/web",
+    "api:check": "uv run --project . python apps/api/manage.py check",
+    "api:lint": "uv run --project . ruff check apps/api",
+    "api:test": "uv run --project . python -m pytest -q",
+    "api:schema": "uv run --project . python apps/api/manage.py spectacular --file apps/api/openapi.json",
+    "api:types": "npm run generate --workspace @busca-preco/api-client",
+    "api:migrate": "uv run --project . python apps/api/manage.py migrate",
+    "api:worker": "uv run --project . python apps/api/manage.py worker",
+    "api:import-list": "uv run --project . python apps/api/manage.py import_product_list"
+  },
+  "devDependencies": {
+    "railway": "^3.21.0"
+  }
+}

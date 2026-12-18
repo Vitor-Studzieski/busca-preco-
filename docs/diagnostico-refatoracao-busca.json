@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.0.0",
+  "documento": {
+    "titulo": "Diagnóstico de cobertura da busca de produtos e preços por supermercado",
+    "idioma": "pt-BR",
+    "data_do_diagnostico": "2026-12-17",
+    "objetivo": "Entregar ao Claude evidências, falhas reproduzidas, limitações de cobertura e critérios para refatorar o projeto e o motor de busca.",
+    "escopo": "Descoberta de candidatos, identificação de produtos, confirmação de vínculo, coleta de preço e configuração dos seis mercados da lista de 369 produtos.",
+    "como_ler": [
+      "Achados marcados como confirmado têm evidência direta em código, banco local ou log citado.",
+      "Execuções experimentais e consultas de dezembro de 2026 são fotografias daquele ambiente e instante. Não representam necessariamente o estado atual do site do supermercado.",
+      "Uma busca vazia ou um produto sem preço não prova que o item não seja vendido. Pode refletir falta de cobertura da busca, bloqueio, configuração, identidade ambígua, indisponibilidade ou ausência real no sortimento.",
+      "Os números de logs diferentes não devem ser somados. Algumas contagens são tentativas por termo, podem se sobrepor entre produtos ou vêm de execuções interrompidas."
+    ],
+    "documento_geral_do_projeto": "docs/documentacao-completa.json"
+  },
+  "resumo_executivo": {
+    "conclusao": "O principal problema observado é a cobertura baixa e desigual das combinações produto-mercado, junto de fluxos de busca paralelos, limitações de execução/configuração e ausência de motivos estruturados suficientes para explicar cada item sem preço.",
+    "estado_do_banco_local_em_2026-12-17": {
+      "produtos_ativos": 369,
+      "mercados": 6,
+      "combinacoes_teoricas": 2214,
+      "combinacoes_com_preco_atual": 314,
+      "cobertura_de_preco_atual_percentual": 14.2,
+      "combinacoes_sem_preco_atual": 1900,
+      "nota": "Preço atual usa a validade de 24 horas implementada pelo projeto. O cálculo é uma fotografia do arquivo local.sqlite3, não uma garantia sobre uma execução em produção."
+    },
+    "maiores_bloqueios_confirmados": [
+      "O snapshot local tem preço atual em apenas 261 produtos da unidade Super Pompéia Loja 02 e 53 da unidade Super Líder Pompéia. As outras quatro unidades têm zero preços atuais nesse snapshot.",
+      "No banco local, Lider Herculândia, Confiança e Atacadão estão com verified=false, embora o comando de seed marque essas unidades como verificadas. O worker adia jobs desses mercados com connector_unverified.",
+      "O cadastro mestre não contém GTIN/EAN, marca estruturada ou aliases nos 369 produtos. A medida está ausente em 124 produtos.",
+      "O modo Tauste depende de variável de ambiente e fonte local de catálogo. A configuração Railway não declara BUSCA_PLAYWRIGHT nem a montagem do arquivo feed que o caminho alternativo espera.",
+      "A varredura experimental de sitemaps tem uma falha reproduzida de TypeError e uma falha de redirecionamento bloqueado no Atacadão.",
+      "Os resultados sem vínculo seguro não são separados de modo suficiente entre nenhum resultado, candidato filtrado, ambiguidade, falha técnica e produto fora de sortimento."
+    ]
+  },
+  "estado_observado_por_mercado": [
+    {
+      "slug": "pompeia-l02",
+      "mercado": "Super Pompéia, Loja 02",
+      "conector": "pompeia",
+      "verificado_no_banco_local": true,
+      "vinculos_confirmados_no_banco_local": 261,
+      "precos_atuais_no_banco_local": 261,
+      "produtos_sem_vinculo_confirmado": 108,
+      "observacao": "Principal cobertura confirmada do snapshot. O log de inclusão PostgreSQL é de outro banco/execução e contém contagens distintas, por isso não foi combinado com estes números.",
+      "referencias": ["local.sqlite3", "exports/inclusao_final_postgres.log", "docs/diagnostico.md"]
+    },
+    {
+      "slug": "lider-pompeia",
+      "mercado": "Super Líder, Pompéia",
+      "conector": "lider",
+      "verificado_no_banco_local": true,
+      "vinculos_confirmados_no_banco_local": 53,
+      "precos_atuais_no_banco_local": 53,
+      "produtos_sem_vinculo_confirmado": 316,
+      "observacao": "A busca por páginas públicas funciona em amostras e execuções registradas, mas a cobertura persistida no snapshot continua baixa.",
+      "referencias": ["local.sqlite3", "exports/busca_sitemaps_execucao_2026-12-17.log", "docs/diagnostico.md"]
+    },
+    {
+      "slug": "lider-herculandia",
+      "mercado": "Super Líder, Herculândia",
+      "conector": "lider",
+      "verificado_no_banco_local": false,
+      "vinculos_confirmados_no_banco_local": 0,
+      "precos_atuais_no_banco_local": 0,
+      "produtos_sem_vinculo_confirmado": 369,
+      "observacao": "O worker da fila não processa normalmente este mercado enquanto verified=false. Uma execução experimental de sitemap conseguiu 104 preços atuais, o que confirma que as contagens pertencem a bases ou fluxos distintos.",
+      "referencias": ["local.sqlite3", "apps/api/pricing/worker.py:process_one_job", "exports/busca_sitemaps_execucao_2026-12-17.log"]
+    },
+    {
+      "slug": "tauste-marilia",
+      "mercado": "Tauste, Marília",
+      "conector": "tauste",
+      "verificado_no_banco_local": true,
+      "vinculos_confirmados_no_banco_local": 0,
+      "precos_atuais_no_banco_local": 0,
+      "produtos_sem_vinculo_confirmado": 369,
+      "observacao": "O diagnóstico público de 2026-12-09 recebeu HTTP 200 sem resultados para 30 consultas originadas das descrições ERP. Isso não comprova ausência de produtos. Logs de uma base PostgreSQL separada registraram buscas de catálogo e preços, então esse resultado não deve ser confundido com o banco local.",
+      "referencias": ["local.sqlite3", "docs/diagnostico.md", "apps/api/pricing/connectors/retailers.py:get_connector", "apps/api/pricing/connectors/tauste_feed.py"]
+    },
+    {
+      "slug": "confianca-marilia",
+      "mercado": "Confiança, Marília",
+      "conector": "confianca",
+      "verificado_no_banco_local": false,
+      "vinculos_confirmados_no_banco_local": 0,
+      "precos_atuais_no_banco_local": 0,
+      "produtos_sem_vinculo_confirmado": 369,
+      "observacao": "A fila comum é bloqueada pela configuração verified=false. Uma execução experimental de sitemap obteve 82 preços atuais em outro fluxo, mas não preencheu o snapshot local.",
+      "referencias": ["local.sqlite3", "apps/api/pricing/worker.py:process_one_job", "exports/busca_sitemaps_execucao_2026-12-17.log"]
+    },
+    {
+      "slug": "atacadao-marilia",
+      "mercado": "Atacadão, Marília",
+      "conector": "atacadao",
+      "verificado_no_banco_local": false,
+      "vinculos_confirmados_no_banco_local": 0,
+      "precos_atuais_no_banco_local": 0,
+      "produtos_sem_vinculo_confirmado": 369,
+      "observacao": "A fila comum é bloqueada pela configuração verified=false. Há falha reproduzida de redirecionamento na varredura de sitemap e falhas de rede em execução experimental. Logs de outros bancos registram coleta parcial.",
+      "referencias": ["local.sqlite3", "apps/api/pricing/worker.py:process_one_job", "exports/busca_sitemaps_final_2026-12-17.log", "exports/busca_final_catalogos_2026-12-17.log"]
+    }
+  ],
+  "problemas_confirmados": [
+    {
+      "id": "P01",
+      "severidade": "critica",
+      "categoria": "cobertura",
+      "titulo": "Cobertura persistida de preços baixa e concentrada em duas unidades",
+      "status_da_evidencia": "confirmado_no_snapshot_local",
+      "descricao": "Em local.sqlite3, 314 de 2.214 combinações produto-mercado têm preço atual dentro da janela de validade de 24 horas. Todos os 314 preços pertencem às duas unidades com algum vínculo confirmado no snapshot.",
+      "impacto": "A comparação de lista fica incompleta para a maior parte dos mercados e produtos. O número descreve cobertura atual do banco local, não a taxa real de produtos vendidos nas lojas.",
+      "evidencia": {
+        "arquivo": "local.sqlite3",
+        "produtos": 369,
+        "mercados": 6,
+        "celulas_com_preco_atual": 314,
+        "celulas_possiveis": 2214,
+        "consulta": "Contagem de produtos ativos por ListItem/Mapping e PriceObservation vigente na data do snapshot."
+      },
+      "acao_para_refatoracao": "Criar uma visão de cobertura por lista, mercado e produto com estado final explícito e atualização por rodada. Medir descoberta, vínculo e coleta em etapas separadas."
+    },
+    {
+      "id": "P02",
+      "severidade": "critica",
+      "categoria": "configuracao_e_fila",
+      "titulo": "Descompasso do campo verified bloqueia três mercados no worker",
+      "status_da_evidencia": "confirmado_no_codigo_e_banco_local",
+      "descricao": "seed_markets.py define verified=true para os seis mercados. No banco local, Lider Herculândia, Confiança e Atacadão estão false. process_one_job verifica esse campo antes de descobrir ou coletar e adia o job com connector_unverified.",
+      "impacto": "O fluxo normal da fila não tenta pesquisar nem coletar esses mercados no estado observado, mesmo que os conectores tenham rotas públicas ou execuções experimentais bem-sucedidas.",
+      "referencias": ["apps/api/pricing/management/commands/seed_markets.py", "apps/api/pricing/worker.py:process_one_job", "local.sqlite3"],
+      "acao_para_refatoracao": "Investigar por que o estado persistido difere do seed, expor a causa no painel e impedir que a fila permaneça silenciosamente sem execução. Adicionar teste de configuração para cada mercado. Não alterar a liberação de produção sem validar o conector e a unidade."
+    },
+    {
+      "id": "P03",
+      "severidade": "alta",
+      "categoria": "qualidade_do_catalogo_mestre",
+      "titulo": "Identificadores e atributos estruturados ausentes na lista mestre",
+      "status_da_evidencia": "confirmado_no_snapshot_local",
+      "descricao": "Os 369 produtos não têm ProductEAN/GTIN cadastrado, nenhum possui brand estruturada e nenhum tem aliases. 124 produtos também não têm medida parseada no campo estruturado. O código ERP é corretamente tratado como código interno e não como EAN.",
+      "impacto": "O mecanismo depende mais de texto e interpretação de abreviações para identificar marca, variante, tamanho e embalagem. Isso reduz a capacidade de encontrar nomes diferentes entre ERP e varejista e aumenta ambiguidade.",
+      "evidencia": {"arquivo": "local.sqlite3", "ean_gtin_cadastrados": 0, "produtos_com_marca_estruturada": 0, "produtos_com_alias": 0, "produtos_sem_medida_parseada": 124},
+      "acao_para_refatoracao": "Permitir enriquecer o produto mestre com GTIN validado, marca, família, variante, quantidade por embalagem e aliases auditáveis. Validar a origem de cada campo e nunca converter código ERP em GTIN."
+    },
+    {
+      "id": "P04",
+      "severidade": "alta",
+      "categoria": "recuperacao_de_candidatos",
+      "titulo": "Limites de termos, páginas e candidatos podem encerrar a busca antes de cobrir o catálogo",
+      "status_da_evidencia": "confirmado_no_codigo",
+      "descricao": "O worker define search_limit=50. Para Confiança, limita a lista de termos a oito. O conector Tauste consulta duas páginas no modo de busca regular e três quando o limite é maior que 20. Atacadão percorre até quatro páginas quando recebe limite acima de 20. O buscador experimental de sitemap seleciona no máximo oito URLs por produto após ranquear no máximo 50 resultados de nome e 50 por tamanho. O worker também pode parar após encontrar um ID compatível e distinto para o termo corrente.",
+      "impacto": "Itens relevantes podem ficar depois do limite de página, fora da shortlist ou em uma formulação de consulta que não foi gerada. Os valores HTTP 200 só confirmam uma resposta, não que todos os resultados e páginas tenham sido lidos.",
+      "referencias": ["apps/api/pricing/worker.py:_discover", "apps/api/pricing/connectors/retailers.py:ConfiancaConnector.search_candidates", "apps/api/pricing/connectors/retailers.py:TausteConnector.search_candidates", "apps/api/pricing/connectors/retailers.py:AtacadaoConnector.search_candidates", "apps/api/pricing/management/commands/search_public_sitemaps.py:Command.handle"],
+      "acao_para_refatoracao": "Registrar paginação completa, cursor, total anunciado, páginas tentadas, consultas e IDs únicos retornados. Tornar limites configuráveis por conector e executar uma fase adicional para produtos ainda não resolvidos, respeitando limites operacionais do site. Não marcar a busca como completa quando houver páginas não consultadas."
+    },
+    {
+      "id": "P05",
+      "severidade": "alta",
+      "categoria": "matching_e_falsos_negativos",
+      "titulo": "Regras de identidade protegem contra vínculo errado, mas deixam candidatos sem resolução automática",
+      "status_da_evidencia": "confirmado_no_codigo_e_resultados",
+      "descricao": "assess_candidate verifica identidade do mercado, frescor, nome, marca, medida, unidade, embalagem, GTIN e variantes protegidas. find_unique_candidate e confirm_automatically priorizam uma identidade única. Candidatos parecidos, conflitantes ou sem evidência suficiente podem ficar sem confirmação. Há contagens identity_mismatch em logs de coletas experimentais.",
+      "impacto": "Um item potencialmente correspondente pode não gerar preço quando a informação do site é incompleta ou diverge do texto ERP. Relaxar regras de modo indiscriminado poderia vincular sabores, tamanhos ou versões incorretos.",
+      "evidencia": {"codigo": ["apps/api/pricing/auto_mapping.py:assess_candidate", "apps/api/pricing/auto_mapping.py:find_unique_candidate", "apps/api/pricing/worker.py:_collect"], "logs": ["exports/busca_sitemaps_execucao_2026-12-17.log", "exports/inclusao_final_postgres.log"]},
+      "acao_para_refatoracao": "Separar recall de candidatos e precisão de confirmação. Registrar cada regra que rejeitou ou reteve o candidato, preservar a validação de variante/medida e encaminhar casos ambíguos para revisão com evidência legível."
+    },
+    {
+      "id": "P06",
+      "severidade": "alta",
+      "categoria": "falha_de_codigo",
+      "titulo": "Varredura experimental de sitemap falha ao comparar score textual com inteiro",
+      "status_da_evidencia": "erro_reproduzido_em_log",
+      "descricao": "search_public_sitemaps.py chega a `if score < 85` e levanta TypeError: '<' not supported between instances of 'str' and 'int'. O log mostra falhas nos mercados Super Líder Pompéia e Confiança durante essa varredura.",
+      "impacto": "A execução interrompe o processamento de produtos naquele comando e deixa a cobertura incompleta. O log comprova o tipo recebido na comparação, mas não determina sozinho a origem do valor textual.",
+      "evidencia": {"arquivo": "exports/busca_sitemaps_final_2026-12-17.log", "referencia_codigo": "apps/api/pricing/management/commands/search_public_sitemaps.py:143"},
+      "acao_para_refatoracao": "Corrigir a origem e tipagem do score, validar retorno do ranqueador e adicionar teste com resultado textual e numérico. Uma falha por produto deve ser isolada e registrada, sem derrubar a rodada inteira."
+    },
+    {
+      "id": "P07",
+      "severidade": "alta",
+      "categoria": "rede_e_sitemap",
+      "titulo": "Redirecionamento público do sitemap do Atacadão é bloqueado pelo cliente HTTP seguro",
+      "status_da_evidencia": "erro_reproduzido_em_log",
+      "descricao": "O sitemap inicial do Atacadão respondeu HTTP 200, o mapa de produtos respondeu HTTP 302 e SafeHTTPClient recusou a URL final com `A URL não pertence ao domínio público permitido.`. O log não registra o domínio final, então este diagnóstico não afirma qual host deve ser incluído.",
+      "impacto": "A estratégia de varredura por mapa não consegue carregar o catálogo por esse caminho. A recusa é uma barreira de segurança válida, mas a lista de domínios/redirects precisa refletir o fluxo público autorizado.",
+      "evidencia": {"arquivo": "exports/busca_sitemaps_final_2026-12-17.log", "codigo": "apps/api/pricing/connectors/http.py:validate_url"},
+      "acao_para_refatoracao": "Registrar URL inicial e host final sem dados sensíveis, verificar o redirecionamento real e permitir apenas domínios públicos explicitamente aprovados. Cobrir a cadeia de redirect com teste."
+    },
+    {
+      "id": "P08",
+      "severidade": "alta",
+      "categoria": "fonte_tauste",
+      "titulo": "O conector Tauste muda de implementação conforme variável de ambiente e o feed não está descrito no Railway",
+      "status_da_evidencia": "confirmado_no_codigo_e_iac",
+      "descricao": "get_connector devolve TausteConnector quando BUSCA_PLAYWRIGHT=1 e TausteFeed nos demais casos. O feed espera por padrão /feeds/tauste-marilia.json e falha com FeedUnavailable quando a fonte não existe ou está vencida. Docker Compose define BUSCA_PLAYWRIGHT=1 no worker e monta data/feeds. .railway/railway.ts não define a variável nem descreve volume/feed para o worker.",
+      "impacto": "O mesmo mercado pode executar caminhos de descoberta diferentes localmente e em Railway. Na configuração Railway declarada, o worker seleciona o feed e não há montagem de arquivo feed descrita, o que tende a adiar jobs até a fonte estar configurada.",
+      "referencias": ["apps/api/pricing/connectors/retailers.py:get_connector", "apps/api/pricing/connectors/tauste_feed.py", "docker-compose.yml:worker", ".railway/railway.ts:worker"],
+      "acao_para_refatoracao": "Tornar a modalidade Tauste explícita e validada na inicialização, expor estado e frescor da fonte no health check e definir a mesma estratégia de implantação em cada ambiente. Não iniciar busca que sempre termina em FeedUnavailable."
+    },
+    {
+      "id": "P09",
+      "severidade": "alta",
+      "categoria": "fluxos_de_execucao",
+      "titulo": "Existem motores de busca paralelos com regras e resultados diferentes",
+      "status_da_evidencia": "confirmado_no_codigo",
+      "descricao": "O worker normal, process_market_sequentially, search_public_sitemaps e search_cross_catalog executam caminhos distintos. O modo sequencial usa limites de termos e seleção próprios, pode encerrar a busca quando o seletor aceita candidato e aborta uma rodada após falhas de rede repetidas. A varredura de sitemap atende apenas Líder, Confiança e Atacadão. A busca cross-catalog dá suporte apenas a Pompéia, Líder e Atacadão e retorna sem candidato para Tauste e Confiança.",
+      "impacto": "Resultados, cobertura, estados e métricas variam conforme o comando usado. Um resultado em execução manual não garante que a fila de produção o reproduza ou persista no mesmo banco.",
+      "referencias": ["apps/api/pricing/worker.py:_discover", "apps/api/pricing/management/commands/process_market_sequentially.py", "apps/api/pricing/management/commands/search_public_sitemaps.py", "apps/api/pricing/management/commands/search_cross_catalog.py"],
+      "acao_para_refatoracao": "Convergir a recuperação, normalização e avaliação para um fluxo compartilhado com estratégias específicas encapsuladas por conector. Se houver ferramentas experimentais, fazê-las chamar o mesmo motor ou marcar claramente que são diagnósticos fora de produção."
+    },
+    {
+      "id": "P10",
+      "severidade": "alta",
+      "categoria": "observabilidade",
+      "titulo": "O status sem_match_seguro não explica por que o produto não recebeu preço",
+      "status_da_evidencia": "confirmado_nos_logs_e_fluxo",
+      "descricao": "Relatórios usam sem_match_seguro para várias situações. Em uma busca de sitemap isso pode significar que a shortlist não produziu candidato confirmável. Em outros caminhos, contadores de rede e erros aparecem separados, enquanto produtos sem candidato e candidatos rejeitados podem continuar agrupados. Os logs não dão uma trilha única completa de consultas, páginas e regras por produto e mercado.",
+      "impacto": "Não é possível priorizar com segurança se a correção deve ser no conector, geração de termos, paginação, cadastro mestre, identidade ou disponibilidade real da loja.",
+      "evidencia": {"arquivos": ["exports/busca_sitemaps_execucao_2026-12-17.log", "exports/busca_final_catalogos_2026-12-17.log", "apps/api/pricing/management/commands/search_public_sitemaps.py", "apps/api/pricing/worker.py"]},
+      "acao_para_refatoracao": "Persistir estado terminal e eventos por produto/mercado, incluindo consultas executadas, páginas lidas, candidatos únicos, filtros, causa de rejeição, falha de rede, versão do conector e se a rodada foi concluída ou interrompida. Separar tentativas HTTP de produtos únicos."
+    },
+    {
+      "id": "P11",
+      "severidade": "media",
+      "categoria": "completude_da_execucao",
+      "titulo": "Há execuções incompletas e falhas de rede que não devem ser interpretadas como ausência de produto",
+      "status_da_evidencia": "confirmado_em_logs_experimentais",
+      "descricao": "O log Atacadão de varredura final registra 57.327 URLs e 36 preços, 333 sem_match_seguro e 672 network_unavailable. O número network_unavailable pode contar tentativas repetidas, não produtos únicos. Outro log do Atacadão termina depois de 43.999 URLs sem resumo final. O redo de Líder Pompéia terminou com KeyboardInterrupt durante leitura HTTP e abrangeu apenas trecho da lista.",
+      "impacto": "Execuções parciais podem ser confundidas com uma rodada completa se o estado da CollectionRun ou o relatório não preservar o motivo de interrupção e o total processado.",
+      "referencias": ["exports/busca_final_catalogos_2026-12-17.log", "exports/busca_sitemaps_execucao_2026-12-17.log", "exports/redo_busca_2026-12-17.log"],
+      "acao_para_refatoracao": "Marcar rodada como parcial/abortada, guardar posição e retomada idempotente, distinguir contagens de tentativas, itens únicos e produtos concluídos. Uma execução interrompida não deve atualizar métricas de cobertura como se fosse completa."
+    },
+    {
+      "id": "P12",
+      "severidade": "media",
+      "categoria": "politica_de_rede",
+      "titulo": "Pausa de rede não é aplicada ao Tauste no worker e a limitação por host é local ao processo",
+      "status_da_evidencia": "confirmado_no_codigo",
+      "descricao": "process_one_job não verifica _is_paused para connector_key tauste, embora _pause_network grave estado da rede. O intervalo mínimo por host é mantido em memória do processo, portanto workers ou comandos independentes não compartilham esse contador.",
+      "impacto": "Jobs Tauste podem continuar após registro de pausa, e múltiplos processos podem exceder a cadência agregada planejada. O código sozinho não comprova que isso tenha causado os itens sem preço observados.",
+      "referencias": ["apps/api/pricing/worker.py:process_one_job", "apps/api/pricing/worker.py:_pause_network", "apps/api/pricing/connectors/http.py"],
+      "acao_para_refatoracao": "Aplicar a política de pausa de forma consistente a todos os conectores e coordenar o limitador por host entre processos. Registrar a causa de deferimento e testar concorrência."
+    },
+    {
+      "id": "P13",
+      "severidade": "media",
+      "categoria": "testes_e_benchmark",
+      "titulo": "Os testes encontrados cobrem módulos e exemplos, mas não demonstram cobertura integral dos 369 produtos em seis mercados",
+      "status_da_evidencia": "confirmado_pela_busca_no_repositorio",
+      "descricao": "Foram encontrados testes em test_sequential_matching.py, test_unit_search.py e tests.py. Não foi encontrado um benchmark versionado com verdade de referência para todas as 2.214 combinações produto-mercado. Sem esse conjunto, não há como medir taxa de candidatos encontrados, correspondências corretas e falsos positivos ao alterar limites ou regras.",
+      "impacto": "Uma refatoração pode melhorar uma amostra e regredir outra unidade, marca, tamanho ou variante sem detecção automática.",
+      "referencias": ["apps/api/pricing/test_sequential_matching.py", "apps/api/pricing/test_unit_search.py", "apps/api/pricing/tests.py"],
+      "acao_para_refatoracao": "Criar fixtures versionadas com casos positivos, negativos e ambíguos por conector e um conjunto de avaliação dos produtos da lista. Separar métricas de recuperação de candidatos e precisão de vínculo confirmado."
+    }
+  ],
+  "evidencias_de_buscas_e_execucoes": [
+    {
+      "data": "2026-12-09",
+      "mercado": "Tauste, Marília",
+      "tipo": "amostra_de_busca_publica",
+      "resultado": "30 consultas geradas a partir de descrições ERP e uma estratégia adicional de 58 requisições retornaram HTTP 200 sem candidatos para aqueles termos. Uma consulta normalizada separada encontrou Toddynho.",
+      "interpretacao": "Evidencia uma diferença entre formulação de termos e busca normalizada. Não demonstra que os demais produtos não sejam vendidos.",
+      "referencia": "docs/diagnostico.md"
+    },
+    {
+      "data": "2026-12-17",
+      "mercado": "Super Líder, Pompéia",
+      "tipo": "busca_experimental_por_sitemap",
+      "resultado": "1.000 URLs no mapa. Resumo registrado com 111 preços atuais, 257 sem_match_seguro e 1 indisponibilidade.",
+      "interpretacao": "Execução de comando experimental e diferente do snapshot local. Não atribuir sem_match_seguro diretamente à ausência do produto.",
+      "referencia": "exports/busca_sitemaps_execucao_2026-12-17.log"
+    },
+    {
+      "data": "2026-12-17",
+      "mercado": "Super Líder, Herculândia",
+      "tipo": "busca_experimental_por_sitemap",
+      "resultado": "1.000 URLs no mapa. Resumo com 104 preços atuais, 264 sem_match_seguro, 1 format_changed e 1 unavailable_price_captured.",
+      "interpretacao": "Comprova que a estratégia experimental recuperou alguns itens naquela execução. Não altera a constatação de que o banco local estava com verified=false e zero preços atuais.",
+      "referencia": "exports/busca_sitemaps_execucao_2026-12-17.log"
+    },
+    {
+      "data": "2026-12-17",
+      "mercado": "Confiança, Marília",
+      "tipo": "busca_experimental_por_sitemap",
+      "resultado": "16.894 URLs no mapa. Resumo em uma execução com 82 preços atuais, 287 sem_match_seguro e 2 identity_mismatch. Outra execução registrou 84 preços atuais, 284 sem_match_seguro e um identity_mismatch.",
+      "interpretacao": "São execuções diferentes e não devem ser somadas. identity_mismatch indica incompatibilidade de identidade na coleta, não indisponibilidade do item.",
+      "referencias": ["exports/busca_sitemaps_execucao_2026-12-17.log", "exports/busca_tamanhos_2026-12-17.log"]
+    },
+    {
+      "data": "2026-12-17",
+      "mercado": "Atacadão, Marília",
+      "tipo": "buscas_experimentais",
+      "resultado": "Uma execução encontrou 57.327 URLs e registrou 36 preços atuais, 333 sem_match_seguro e 672 network_unavailable. Uma execução anterior listou 43.999 URLs e não tem resumo final no arquivo.",
+      "interpretacao": "Os 672 são falhas/tentativas contabilizadas pelo comando e não necessariamente 672 produtos distintos. A segunda execução está incompleta.",
+      "referencias": ["exports/busca_final_catalogos_2026-12-17.log", "exports/busca_sitemaps_execucao_2026-12-17.log"]
+    },
+    {
+      "data": "2026-12-17",
+      "mercado": "Super Líder, Pompéia",
+      "tipo": "execucao_interrompida",
+      "resultado": "O arquivo redo_busca_2026-12-17.log termina em KeyboardInterrupt durante leitura de resposta HTTP. O segmento observado contém somente parte da lista.",
+      "interpretacao": "Não usar a execução como contagem completa ou prova de ausência.",
+      "referencia": "exports/redo_busca_2026-12-17.log"
+    }
+  ],
+  "limites_do_diagnostico": [
+    "O estado de cobertura numérica foi calculado do arquivo local.sqlite3 e pode divergir de bancos PostgreSQL usados em execuções de logs exportados.",
+    "Os logs não formam uma única rodada uniforme. Os comandos, bancos, configurações e intervalos podem variar.",
+    "O diagnóstico não dispõe de uma verdade de referência humana para cada produto em cada unidade. Portanto, não classifica cada combinação sem preço como item vendido ou ausente.",
+    "Resultados públicos de sites podem mudar por região, sessão, estoque, disponibilidade, paginação e mudanças no HTML ou API.",
+    "O erro do sitemap do Atacadão não revela pelo log qual host respondeu ao redirect. A política de segurança não deve ser ampliada sem verificar o host final.",
+    "A ausência de feed Tauste na configuração declarada do Railway é um risco de implantação inferido do IaC. Não foi verificado um serviço Railway ativo, que não está conectado segundo README.md."
+  ],
+  "requisitos_para_a_refatoracao": {
+    "objetivo_funcional": "Cobrir cada combinação dos produtos da lista com cada unidade, recuperar candidatos por estratégias adaptáveis ao conector e obter preço somente depois de confirmar identidade e consultar a página ou API do item.",
+    "estados_obrigatorios_por_produto_mercado": [
+      "preco_atual_coletado",
+      "candidato_encontrado_aguardando_confirmacao",
+      "mais_de_um_candidato_ambiguo",
+      "nenhum_resultado_nas_consultas_executadas",
+      "candidatos_rejeitados_com_motivos",
+      "produto_indisponivel_com_evidencia_de_detalhe",
+      "fora_de_sortimento_confirmado_por_pessoa_ou_fonte_confiavel",
+      "falha_de_rede_ou_limite_de_acesso",
+      "conector_nao_verificado_ou_desabilitado",
+      "fonte_de_catalogo_ausente_ou_vencida",
+      "identidade_divergente_na_coleta",
+      "rodada_parcial_ou_interrompida"
+    ],
+    "requisitos_de_busca": [
+      "Normalizar acentos, pontuação, abreviações, unidades, plural, marca, variante, sabor, tipo e quantidade sem apagar distinções de identidade relevantes.",
+      "Gerar termos de busca auditáveis a partir do nome ERP, marca, GTIN validado, aliases aprovados, nome de catálogo confirmado e variações de unidade/embalagem.",
+      "Manter cursor, quantidade de páginas e total de resultados retornados por consulta. Continuar em páginas seguintes quando o produto ainda não estiver resolvido e o conector permitir.",
+      "Deduplicar por identidade externa estável, mantendo a proveniência de cada ocorrência e busca.",
+      "Registrar o motivo de cada descarte ou bloqueio para diferenciar ruído de recall insuficiente.",
+      "Executar a descoberta e a coleta direta como etapas distintas. Preço visível no resultado de pesquisa é evidência de candidato, não preço oficial para persistir.",
+      "Retomar sem duplicar trabalhos depois de falhas de rede ou interrupções e respeitar estado de pausa e limites por host entre processos."
+    ],
+    "seguranca_de_identidade": [
+      "Não usar código ERP como EAN/GTIN.",
+      "Não criar SKU ou ID do supermercado por inferência textual.",
+      "Não gravar preço de candidato antes da coleta direta e confirmação de unidade/seller/identidade.",
+      "Não converter ausência de resultado em fora de sortimento.",
+      "Preservar travas para tamanho, unidade, embalagem, marca, sabor, versão e variantes protegidas. Casos ambíguos devem gerar revisão, não escolha aleatória."
+    ],
+    "observabilidade": [
+      "Cada evento deve conter produto, mercado, lista, job, rodada, conector e versão do parser.",
+      "Guardar termos, páginas/cursors tentados, código HTTP, quantidade de resultados, candidatos únicos, filtros aplicados e razão de encerramento.",
+      "Separar contagem de produtos únicos de chamadas HTTP e retentativas.",
+      "Exibir no painel último sucesso, idade do preço, cobertura, falha atual e ação necessária por unidade.",
+      "Registrar a diferença entre configuração seed e estado efetivo, principalmente verified e fonte do Tauste."
+    ]
+  },
+  "criterios_de_aceite": [
+    "Há teste automatizado de configuração para as seis unidades e para seleção do conector correto em Docker Compose e Railway.",
+    "Cada conector possui testes de resposta válida, sem resultado, múltiplas páginas, mudança de formato, redirect permitido, redirect bloqueado, identidade divergente, indisponibilidade e preço promocional/regular quando aplicável.",
+    "Existe benchmark reproduzível para os 369 produtos por mercado com rótulos revisados, incluindo positivos, negativos e ambiguidades. Os resultados informam recall de candidato e precisão de vínculo separadamente.",
+    "Uma rodada da lista só é completa se todos os produtos ativos de todos os mercados tiverem estado terminal explícito. Interrupção, bloqueio ou páginas pendentes resultam em rodada parcial.",
+    "Toda célula sem preço apresenta uma causa acionável e a evidência que sustenta o estado, sem declarar fora de sortimento com base apenas em busca vazia.",
+    "Uma falha em um produto não interrompe os demais itens sem um motivo de segurança ou bloqueio global claramente registrado.",
+    "As execuções experimentais e a fila de produção usam as mesmas regras de normalização e avaliação de candidatos ou declaram com clareza qualquer diferença.",
+    "A cobertura é calculada por produtos/mercado com preços vigentes e por IDs confirmados, sem incluir tentativas HTTP ou contagens sobrepostas."
+  ],
+  "arquivos_prioritarios_para_revisao": [
+    {"caminho": "apps/api/pricing/worker.py", "foco": "portas de verificação e pausa, descoberta, coleta, transições da fila e estados terminais"},
+    {"caminho": "apps/api/pricing/auto_mapping.py", "foco": "limites de correspondência, identidade única, medidas, marcas, variantes e motivos de rejeição"},
+    {"caminho": "apps/api/pricing/connectors/retailers.py", "foco": "termos, paginação, parsers, detalhes e seleção do modo Tauste"},
+    {"caminho": "apps/api/pricing/connectors/tauste_feed.py", "foco": "dependência do catálogo local, caminho, schema e validade do feed"},
+    {"caminho": "apps/api/pricing/connectors/http.py", "foco": "allowlist de hosts, redirects, timeout, tamanho da resposta e coordenação de requisições"},
+    {"caminho": "apps/api/pricing/management/commands/process_market_sequentially.py", "foco": "fluxo alternativo, limites, critério de parada, retentativa e contadores"},
+    {"caminho": "apps/api/pricing/management/commands/search_public_sitemaps.py", "foco": "TypeError de score, shortlist de oito URLs, tratamento por produto, redirects e conclusão da rodada"},
+    {"caminho": "apps/api/pricing/management/commands/search_cross_catalog.py", "foco": "mercados cobertos e limites de reutilização de mapeamentos"},
+    {"caminho": "apps/api/pricing/management/commands/seed_markets.py", "foco": "valor inicial verified e configuração por unidade"},
+    {"caminho": ".railway/railway.ts", "foco": "paridade de ambiente, modo Tauste, feed e health checks do worker"},
+    {"caminho": "docker-compose.yml", "foco": "variáveis e volumes que afetam o modo de cada conector"},
+    {"caminho": "apps/api/pricing/test_sequential_matching.py", "foco": "testes do caminho sequencial e seleção"},
+    {"caminho": "apps/api/pricing/test_unit_search.py", "foco": "testes de consulta e conectores"},
+    {"caminho": "apps/api/pricing/tests.py", "foco": "testes de integração e comportamento da fila"}
+  ],
+  "referencias_de_dados": {
+    "lista_de_produtos": "data/imports/BUSCA_PRECO_369_Produtos_Comuns.txt",
+    "banco_local_analisado": "local.sqlite3",
+    "diagnostico_publico_dos_conectores": "docs/diagnostico.md",
+    "contrato_do_catalogo_tauste": "docs/tauste.md",
+    "documentacao_geral": "docs/documentacao-completa.json",
+    "logs_relevantes": [
+      "exports/busca_sitemaps_final_2026-12-17.log",
+      "exports/busca_sitemaps_execucao_2026-12-17.log",
+      "exports/busca_final_catalogos_2026-12-17.log",
+      "exports/busca_tamanhos_2026-12-17.log",
+      "exports/redo_busca_2026-12-17.log",
+      "exports/inclusao_final_postgres.log",
+      "exports/inclusao_postgres_2026-12-17.log"
+    ]
+  }
+}

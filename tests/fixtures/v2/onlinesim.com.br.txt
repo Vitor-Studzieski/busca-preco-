@@ -1,0 +1,12 @@
+    <html style="height: 100%; width: 100%; display: flex; justify-content: center;">
+    <head>
+        <!-- Declaração crucial para UTF-8 -->
+        <meta charset="UTF-8">
+        <title>Exemplo UTF-8</title>
+    </head>
+    <body style="background-image: linear-gradient(to bottom right, #01B3D1, #F80073); overflow-y: hidden; text-align: center; align-content: center;">
+        <b style="font-family:Calibri;font-size:50px;color:white;">
+            Página não encontrada
+        </b>
+    </body>
+</html>

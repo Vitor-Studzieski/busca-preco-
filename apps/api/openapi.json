@@ -1,0 +1,3130 @@
+openapi: 3.0.3
+info:
+  title: Busca-Preço API
+  version: 1.0.0
+  description: API interna para listas, mapeamentos e coleta de preços.
+paths:
+  /api/v1/auditoria/:
+    get:
+      operationId: v1_auditoria_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qual campo usar ao ordenar os resultados.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditLogList'
+          description: ''
+  /api/v1/auditoria/{id}/:
+    get:
+      operationId: v1_auditoria_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este audit log.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/v1/auth/csrf/:
+    get:
+      operationId: v1_auth_csrf_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  csrfToken:
+                    type: string
+          description: ''
+  /api/v1/auth/login/:
+    post:
+      operationId: v1_auth_login_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: v1_auth_logout_create
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: v1_auth_me_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/auth/password/:
+    post:
+      operationId: v1_auth_password_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/busca/:
+    get:
+      operationId: v1_busca_retrieve
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+          maxLength: 200
+          minLength: 1
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/busca/ao-vivo/:
+    get:
+      operationId: v1_busca_ao_vivo_retrieve
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+          maxLength: 200
+          minLength: 1
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            text/event-stream:
+              schema:
+                type: string
+          description: ''
+  /api/v1/catalogo/:
+    get:
+      operationId: v1_catalogo_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/catalogo/sincronizar/{mercado}/:
+    post:
+      operationId: v1_catalogo_sincronizar_create
+      parameters:
+      - in: path
+        name: mercado
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/execucoes/:
+    get:
+      operationId: v1_execucoes_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qual campo usar ao ordenar os resultados.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCollectionRunList'
+          description: ''
+    post:
+      operationId: v1_execucoes_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionRun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CollectionRun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CollectionRun'
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionRun'
+          description: ''
+  /api/v1/execucoes/{id}/:
+    get:
+      operationId: v1_execucoes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este collection run.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionRun'
+          description: ''
+    put:
+      operationId: v1_execucoes_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este collection run.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionRun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CollectionRun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CollectionRun'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionRun'
+          description: ''
+    patch:
+      operationId: v1_execucoes_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este collection run.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCollectionRun'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCollectionRun'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCollectionRun'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionRun'
+          description: ''
+    delete:
+      operationId: v1_execucoes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este collection run.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/execucoes/{id}/eventos/:
+    get:
+      operationId: v1_execucoes_eventos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este collection run.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionRun'
+          description: ''
+  /api/v1/execucoes/{run_id}/progresso/:
+    get:
+      operationId: v1_execucoes_progresso_retrieve
+      parameters:
+      - in: path
+        name: run_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+          description: ''
+  /api/v1/healthz/:
+    get:
+      operationId: v1_healthz_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/listas/:
+    get:
+      operationId: v1_listas_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qual campo usar ao ordenar os resultados.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Um termo de busca.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductListList'
+          description: ''
+    post:
+      operationId: v1_listas_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{list_id}/historico/:
+    get:
+      operationId: v1_listas_historico_retrieve
+      parameters:
+      - in: path
+        name: list_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/listas/{list_id}/itens/{item_id}/:
+    delete:
+      operationId: v1_listas_itens_destroy
+      parameters:
+      - in: path
+        name: item_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: list_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/listas/{id}/:
+    get:
+      operationId: v1_listas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+    put:
+      operationId: v1_listas_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+    patch:
+      operationId: v1_listas_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProductList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProductList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProductList'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+    delete:
+      operationId: v1_listas_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/listas/{id}/atualizar/:
+    post:
+      operationId: v1_listas_atualizar_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{id}/celulas/:
+    get:
+      operationId: v1_listas_celulas_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{id}/cobertura/:
+    get:
+      operationId: v1_listas_cobertura_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{id}/comparacao/:
+    get:
+      operationId: v1_listas_comparacao_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{id}/exportar/:
+    get:
+      operationId: v1_listas_exportar_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{id}/itens/:
+    get:
+      operationId: v1_listas_itens_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+    post:
+      operationId: v1_listas_itens_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/{id}/mapear/:
+    post:
+      operationId: v1_listas_mapear_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este product list.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProductList'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductList'
+          description: ''
+  /api/v1/listas/importar/confirmar/:
+    post:
+      operationId: v1_listas_importar_confirmar_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ListImportConfirm'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ListImportConfirm'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ListImportConfirm'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/listas/importar/previa/:
+    post:
+      operationId: v1_listas_importar_previa_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ImportPreview'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ImportPreview'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/mapeamentos/:
+    get:
+      operationId: v1_mapeamentos_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMappingList'
+          description: ''
+  /api/v1/mapeamentos/{id}/:
+    get:
+      operationId: v1_mapeamentos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/{id}/candidatos/:
+    get:
+      operationId: v1_mapeamentos_candidatos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/{id}/confirmar/:
+    post:
+      operationId: v1_mapeamentos_confirmar_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/{id}/desfazer/:
+    post:
+      operationId: v1_mapeamentos_desfazer_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/{id}/nao-vendido/:
+    post:
+      operationId: v1_mapeamentos_nao_vendido_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/{id}/nenhum-destes/:
+    post:
+      operationId: v1_mapeamentos_nenhum_destes_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/{id}/preco-manual/:
+    post:
+      operationId: v1_mapeamentos_preco_manual_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManualPrice'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ManualPrice'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ManualPrice'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ManualPrice'
+          description: ''
+  /api/v1/mapeamentos/{id}/rejeitar/:
+    post:
+      operationId: v1_mapeamentos_rejeitar_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este mapping.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/colar-url/:
+    post:
+      operationId: v1_mapeamentos_colar_url_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/confirmar-em-lote/:
+    post:
+      operationId: v1_mapeamentos_confirmar_em_lote_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mapeamentos/confirmar-em-lote/previa/:
+    post:
+      operationId: v1_mapeamentos_confirmar_em_lote_previa_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Mapping'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/mercados/:
+    get:
+      operationId: v1_mercados_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qual campo usar ao ordenar os resultados.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Um termo de busca.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRetailerList'
+          description: ''
+    post:
+      operationId: v1_mercados_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Retailer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Retailer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Retailer'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retailer'
+          description: ''
+  /api/v1/mercados/{id}/:
+    get:
+      operationId: v1_mercados_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este retailer.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retailer'
+          description: ''
+    put:
+      operationId: v1_mercados_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este retailer.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Retailer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Retailer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Retailer'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retailer'
+          description: ''
+    patch:
+      operationId: v1_mercados_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este retailer.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRetailer'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRetailer'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRetailer'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Retailer'
+          description: ''
+    delete:
+      operationId: v1_mercados_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este retailer.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/operacao/:
+    get:
+      operationId: v1_operacao_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/operacao/agenda/:
+    post:
+      operationId: v1_operacao_agenda_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/operacao/catalogo/:
+    post:
+      operationId: v1_operacao_catalogo_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/operacao/ofertas/:
+    get:
+      operationId: v1_operacao_ofertas_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/operacao/testar/{retailer_id}/:
+    post:
+      operationId: v1_operacao_testar_create
+      parameters:
+      - in: path
+        name: retailer_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/produtos/:
+    get:
+      operationId: v1_produtos_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qual campo usar ao ordenar os resultados.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Um termo de busca.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMasterProductList'
+          description: ''
+    post:
+      operationId: v1_produtos_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasterProduct'
+          description: ''
+  /api/v1/produtos/{id}/:
+    get:
+      operationId: v1_produtos_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este master product.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasterProduct'
+          description: ''
+    put:
+      operationId: v1_produtos_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este master product.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasterProduct'
+          description: ''
+    patch:
+      operationId: v1_produtos_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este master product.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMasterProduct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMasterProduct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMasterProduct'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasterProduct'
+          description: ''
+    delete:
+      operationId: v1_produtos_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este master product.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/produtos/{id}/eans/:
+    post:
+      operationId: v1_produtos_eans_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este master product.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MasterProduct'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasterProduct'
+          description: ''
+  /api/v1/readyz/:
+    get:
+      operationId: v1_readyz_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+          description: ''
+  /api/v1/relatorios/{id}/:
+    get:
+      operationId: v1_relatorios_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/saude/conectores/:
+    get:
+      operationId: v1_saude_conectores_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/saude/mercados/:
+    get:
+      operationId: v1_saude_mercados_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: v1_saude_mercados_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              additionalProperties: {}
+          multipart/form-data:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/usuarios/:
+    get:
+      operationId: v1_usuarios_list
+      parameters:
+      - name: limit
+        required: false
+        in: query
+        description: Número de resultados a serem retornados por página.
+        schema:
+          type: integer
+      - name: offset
+        required: false
+        in: query
+        description: O índice inicial a partir do qual retornar os resultados.
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Qual campo usar ao ordenar os resultados.
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Um termo de busca.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAccountList'
+          description: ''
+    post:
+      operationId: v1_usuarios_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AccountCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AccountCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountCreate'
+          description: ''
+  /api/v1/usuarios/{id}/:
+    get:
+      operationId: v1_usuarios_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este usuário.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+    put:
+      operationId: v1_usuarios_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este usuário.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+    patch:
+      operationId: v1_usuarios_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este usuário.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAccount'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAccount'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAccount'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+    delete:
+      operationId: v1_usuarios_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este usuário.
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/usuarios/{id}/redefinir-senha/:
+    post:
+      operationId: v1_usuarios_redefinir_senha_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Um valor inteiro único que identifica este usuário.
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Account'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Account'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Account'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
+          description: ''
+components:
+  schemas:
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        display_name:
+          type: string
+          maxLength: 160
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        is_active:
+          type: boolean
+          title: Ativo
+          description: Indica que o usuário será tratado como ativo. Ao invés de excluir
+            contas de usuário, desmarque isso.
+        last_login:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Último login
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data de registro
+      required:
+      - date_joined
+      - display_name
+      - email
+      - id
+      - last_login
+    AccountCreate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        display_name:
+          type: string
+          maxLength: 160
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        password:
+          type: string
+          writeOnly: true
+          minLength: 12
+        is_active:
+          type: boolean
+          title: Ativo
+          description: Indica que o usuário será tratado como ativo. Ao invés de excluir
+            contas de usuário, desmarque isso.
+      required:
+      - display_name
+      - email
+      - id
+      - password
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_name:
+          type: string
+          readOnly: true
+        action:
+          type: string
+          readOnly: true
+        entity:
+          type: string
+          readOnly: true
+        entity_id:
+          type: string
+          readOnly: true
+        before:
+          readOnly: true
+        after:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - after
+      - before
+      - created_at
+      - entity
+      - entity_id
+      - id
+      - user_name
+    BlankEnum:
+      enum:
+      - ''
+    ChangePassword:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+        new_password:
+          type: string
+          writeOnly: true
+          minLength: 12
+        confirm_password:
+          type: string
+          writeOnly: true
+      required:
+      - confirm_password
+      - current_password
+      - new_password
+    CollectionRun:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/KindEnum'
+          readOnly: true
+        product_list:
+          type: integer
+          readOnly: true
+          nullable: true
+        started_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CollectionRunStatusEnum'
+          readOnly: true
+        totals:
+          readOnly: true
+        coverage_by_retailer:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        completed_jobs:
+          type: integer
+          readOnly: true
+        total_jobs:
+          type: integer
+          readOnly: true
+      required:
+      - completed_jobs
+      - coverage_by_retailer
+      - created_at
+      - finished_at
+      - id
+      - kind
+      - product_list
+      - started_at
+      - started_by
+      - status
+      - total_jobs
+      - totals
+    CollectionRunStatusEnum:
+      enum:
+      - na_fila
+      - executando
+      - concluida
+      - parcial
+      - falhou
+      - pausada
+      type: string
+      description: |-
+        * `na_fila` - Na fila
+        * `executando` - Executando
+        * `concluida` - Concluída
+        * `parcial` - Parcial
+        * `falhou` - Falhou
+        * `pausada` - Pausada
+    EquivalenceEnum:
+      enum:
+      - exato
+      - equivalente_mesma_marca_outra_embalagem
+      - equivalente_categoria
+      type: string
+      description: |-
+        * `exato` - Exato
+        * `equivalente_mesma_marca_outra_embalagem` - Mesma marca, outra embalagem
+        * `equivalente_categoria` - Equivalente de categoria
+    ImportPreview:
+      type: object
+      properties:
+        file:
+          type: string
+          format: uri
+        columns: {}
+      required:
+      - file
+    KindEnum:
+      enum:
+      - agendada
+      - lista
+      - global
+      - mapeamento
+      type: string
+      description: |-
+        * `agendada` - Agendada
+        * `lista` - Lista
+        * `global` - Global
+        * `mapeamento` - Mapeamento
+    ListImportConfirm:
+      type: object
+      properties:
+        product_list:
+          type: integer
+        rows:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+          maxItems: 5000
+      required:
+      - product_list
+      - rows
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        remember:
+          type: boolean
+          default: true
+      required:
+      - email
+      - password
+    ManualPrice:
+      type: object
+      properties:
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        observed_at:
+          type: string
+          format: date-time
+        product_url:
+          type: string
+          format: uri
+        label_photo_url:
+          type: string
+          format: uri
+          writeOnly: true
+        author_name:
+          type: string
+          readOnly: true
+        source:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author_name
+      - created_at
+      - observed_at
+      - price
+      - source
+    Mapping:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          allOf:
+          - $ref: '#/components/schemas/MasterProduct'
+          readOnly: true
+        retailer:
+          allOf:
+          - $ref: '#/components/schemas/Retailer'
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/MappingStatusEnum'
+        equivalence:
+          $ref: '#/components/schemas/EquivalenceEnum'
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/MappingCandidate'
+          readOnly: true
+        manual_price:
+          allOf:
+          - $ref: '#/components/schemas/ManualPrice'
+          nullable: true
+          readOnly: true
+        external_id:
+          type: string
+          maxLength: 160
+        external_sku:
+          type: string
+          maxLength: 160
+        external_gtin:
+          type: string
+          maxLength: 14
+        product_url:
+          type: string
+          format: uri
+          maxLength: 1000
+        catalog_name:
+          type: string
+          maxLength: 300
+        catalog_brand:
+          type: string
+          maxLength: 160
+        catalog_measure:
+          type: string
+          maxLength: 100
+        method:
+          oneOf:
+          - $ref: '#/components/schemas/MethodEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          nullable: true
+        evidence: {}
+        confirmed_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_validated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        candidate_id:
+          type: integer
+          writeOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - candidates
+      - confirmed_at
+      - confirmed_by
+      - id
+      - last_validated_at
+      - manual_price
+      - product
+      - retailer
+      - updated_at
+    MappingCandidate:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        product:
+          type: integer
+        retailer:
+          type: integer
+        retailer_slug:
+          type: string
+          readOnly: true
+        external_id:
+          type: string
+          maxLength: 160
+        external_sku:
+          type: string
+          maxLength: 160
+        external_gtin:
+          type: string
+          maxLength: 14
+        product_url:
+          type: string
+          format: uri
+          maxLength: 1000
+        name:
+          type: string
+          maxLength: 300
+        brand:
+          type: string
+          maxLength: 160
+        measure:
+          type: string
+          maxLength: 100
+        score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+        reasons: {}
+        vetoes:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        evidence: {}
+        observed_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,4})?$
+          nullable: true
+        generated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        dismissed:
+          type: boolean
+      required:
+      - external_id
+      - generated_at
+      - id
+      - name
+      - product
+      - product_url
+      - retailer
+      - retailer_slug
+      - vetoes
+    MappingStatusEnum:
+      enum:
+      - candidato
+      - confirmado
+      - nao_vendido
+      - sem_correspondencia
+      - divergente
+      - rejeitado
+      type: string
+      description: |-
+        * `candidato` - Candidato
+        * `confirmado` - Confirmado
+        * `nao_vendido` - Não vendido
+        * `sem_correspondencia` - Sem correspondência
+        * `divergente` - Divergente
+        * `rejeitado` - Rejeitado
+    MasterProduct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        erp_code:
+          type: string
+          maxLength: 32
+        description:
+          type: string
+          maxLength: 300
+        normalized_description:
+          type: string
+          readOnly: true
+        brand:
+          type: string
+          maxLength: 160
+        measure_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          nullable: true
+        measure_unit:
+          type: string
+          maxLength: 10
+        units_per_pack:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        packaging:
+          type: string
+          maxLength: 80
+        variants: {}
+        department:
+          type: string
+          maxLength: 120
+        buyer:
+          type: string
+          maxLength: 120
+        supplier:
+          type: string
+          maxLength: 160
+        priority:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        aliases: {}
+        image_url:
+          type: string
+          format: uri
+          maxLength: 500
+        category:
+          type: string
+          maxLength: 120
+        active:
+          type: boolean
+        eans:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEAN'
+          readOnly: true
+        mapping_status:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - description
+      - eans
+      - erp_code
+      - id
+      - mapping_status
+      - normalized_description
+    MethodEnum:
+      enum:
+      - gtin
+      - automatico
+      - manual
+      - url_colada
+      - importado
+      type: string
+      description: |-
+        * `gtin` - GTIN
+        * `automatico` - Automático
+        * `manual` - Manual
+        * `url_colada` - URL colada
+        * `importado` - Importado
+    PaginatedAccountList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Account'
+    PaginatedAuditLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLog'
+    PaginatedCollectionRunList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionRun'
+    PaginatedMappingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mapping'
+    PaginatedMasterProductList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/MasterProduct'
+    PaginatedProductListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductList'
+    PaginatedRetailerList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=400&limit=100
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?offset=200&limit=100
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Retailer'
+    PatchedAccount:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        display_name:
+          type: string
+          maxLength: 160
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        is_active:
+          type: boolean
+          title: Ativo
+          description: Indica que o usuário será tratado como ativo. Ao invés de excluir
+            contas de usuário, desmarque isso.
+        last_login:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: Último login
+        date_joined:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Data de registro
+    PatchedCollectionRun:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/KindEnum'
+          readOnly: true
+        product_list:
+          type: integer
+          readOnly: true
+          nullable: true
+        started_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        finished_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CollectionRunStatusEnum'
+          readOnly: true
+        totals:
+          readOnly: true
+        coverage_by_retailer:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        completed_jobs:
+          type: integer
+          readOnly: true
+        total_jobs:
+          type: integer
+          readOnly: true
+    PatchedMasterProduct:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        erp_code:
+          type: string
+          maxLength: 32
+        description:
+          type: string
+          maxLength: 300
+        normalized_description:
+          type: string
+          readOnly: true
+        brand:
+          type: string
+          maxLength: 160
+        measure_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,3})?$
+          nullable: true
+        measure_unit:
+          type: string
+          maxLength: 10
+        units_per_pack:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        packaging:
+          type: string
+          maxLength: 80
+        variants: {}
+        department:
+          type: string
+          maxLength: 120
+        buyer:
+          type: string
+          maxLength: 120
+        supplier:
+          type: string
+          maxLength: 160
+        priority:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        aliases: {}
+        image_url:
+          type: string
+          format: uri
+          maxLength: 500
+        category:
+          type: string
+          maxLength: 120
+        active:
+          type: boolean
+        eans:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductEAN'
+          readOnly: true
+        mapping_status:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedProductList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        retailers:
+          type: array
+          items:
+            type: integer
+        archived:
+          type: boolean
+        item_count:
+          type: integer
+          readOnly: true
+        created_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        created_by_name:
+          type: string
+          readOnly: true
+        updated_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        updated_by_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        last_collection_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+    PatchedRetailer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 160
+        network:
+          type: string
+          maxLength: 100
+        unit:
+          type: string
+          maxLength: 100
+        base_url:
+          type: string
+          format: uri
+          maxLength: 500
+        connector_key:
+          type: string
+          maxLength: 80
+        active:
+          type: boolean
+        verified:
+          type: boolean
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_reference:
+          type: boolean
+        public_config: {}
+        checked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+    ProductEAN:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        gtin14:
+          type: string
+          maxLength: 14
+        primary:
+          type: boolean
+      required:
+      - gtin14
+      - id
+    ProductList:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+        retailers:
+          type: array
+          items:
+            type: integer
+        archived:
+          type: boolean
+        item_count:
+          type: integer
+          readOnly: true
+        created_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        created_by_name:
+          type: string
+          readOnly: true
+        updated_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        updated_by_name:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        last_collection_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - created_by
+      - created_by_name
+      - id
+      - item_count
+      - last_collection_at
+      - name
+      - updated_at
+      - updated_by
+      - updated_by_name
+    Retailer:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 60
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 160
+        network:
+          type: string
+          maxLength: 100
+        unit:
+          type: string
+          maxLength: 100
+        base_url:
+          type: string
+          format: uri
+          maxLength: 500
+        connector_key:
+          type: string
+          maxLength: 80
+        active:
+          type: boolean
+        verified:
+          type: boolean
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        is_reference:
+          type: boolean
+        public_config: {}
+        checked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - base_url
+      - checked_at
+      - connector_key
+      - id
+      - name
+      - network
+      - slug
+      - unit
+    RoleEnum:
+      enum:
+      - programador
+      - administrador
+      - comprador
+      type: string
+      description: |-
+        * `programador` - Programador
+        * `administrador` - Administrador
+        * `comprador` - Comprador
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

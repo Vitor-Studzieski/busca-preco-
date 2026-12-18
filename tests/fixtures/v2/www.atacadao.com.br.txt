@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /checkout/*
+Disallow: /Site/Carrinho.aspx
+Disallow: /busca/*
+Disallow: /Site/QuickView.aspx
+Disallow: /Site/ProdutoFrete.aspx
+Disallow: /Site/TagDetalhe.aspx
+Disallow: /checkout
+Disallow: /account
+Disallow: /api/io/login
+Disallow: /orders
+Disallow: /secure.atacadao.com.br/
+Disallow: /secure.atacadao.com.br/*
+Disallow: /faststore-atc-dev.cloud.carrefour.com.br/
+Disallow: /faststore-atc-dev.cloud.carrefour.com.br/*
+
+Sitemap: https://www.atacadao.com.br/sitemap.xml
+Host: https://www.atacadao.com.br

@@ -1,0 +1,168 @@
+services:
+  postgres:
+    restart: unless-stopped
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-busca_preco}
+      POSTGRES_USER: ${POSTGRES_USER:-busca_preco}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-only-change-me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-busca_preco} -d ${POSTGRES_DB:-busca_preco}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ofertas:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.ocr
+    restart: unless-stopped
+    network_mode: none
+    mem_limit: 768m
+    cpus: 1.0
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    volumes:
+      - ./data/ofertas:/input:ro
+      - ./data/leituras:/result
+
+  api:
+    volumes:
+      - ./data/leituras:/result:ro
+      - ./data/feeds:/feeds:ro
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-busca_preco}:${POSTGRES_PASSWORD:-dev-only-change-me}@postgres:5432/${POSTGRES_DB:-busca_preco}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-compose-only-secret-change-me}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,api,web}
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:13000
+      BUSCA_LLM_URL: http://inference:8080/v1/chat/completions
+      TAUSTE_FEED: /feeds/tauste-marilia.json
+      TAUSTE_MODE: feed
+      RUN_MIGRATIONS: "true"
+      RUN_SEED_DATA: "true"
+      PORT: "8000"
+    ports:
+      - "${API_PORT:-18000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/readyz/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    command: ["sh","/backup.sh"]
+    volumes:
+      - ./infra/backup.sh:/backup.sh:ro
+      - ${HOME}/.local/share/busca-precos/diarios:/backups
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:-busca_preco}
+      PGUSER: ${POSTGRES_USER:-busca_preco}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-dev-only-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  inference:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:9547102e04ebb17443c8251ee0dd7fddfe4ecfe5a770d8a8dfba6ad12abc84b0
+    restart: unless-stopped
+    volumes:
+      - ./.models:/models:ro
+    command: ["-m", "/models/llama.gguf", "--alias", "llama", "--host", "0.0.0.0", "--port", "8080", "-t", "3", "-c", "2048", "-np", "1"]
+
+  worker:
+    volumes:
+      - ./data/feeds:/feeds:ro
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        INSTALL_BROWSER: "1"
+    command: ["python", "manage.py", "worker", "--concurrency", "8"]
+    environment:
+      TAUSTE_MODE: feed
+      BUSCA_LLM_URL: http://inference:8080/v1/chat/completions
+      TAUSTE_FEED: /feeds/tauste-marilia.json
+      DATABASE_URL: postgresql://${POSTGRES_USER:-busca_preco}:${POSTGRES_PASSWORD:-dev-only-change-me}@postgres:5432/${POSTGRES_DB:-busca_preco}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-compose-only-secret-change-me}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,api,web}
+      PORT: "8000"
+    depends_on:
+      inference:
+        condition: service_started
+      api:
+        condition: service_healthy
+
+  daily-scheduler:
+    volumes:
+      - ./data/feeds:/feeds:ro
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    command: ["python", "manage.py", "daily_scheduler"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-busca_preco}:${POSTGRES_PASSWORD:-dev-only-change-me}@postgres:5432/${POSTGRES_DB:-busca_preco}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-compose-only-secret-change-me}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,api,web}
+      ALERTA_ATIVO: ${ALERTA_ATIVO:-0}
+      ALERTA_WEBHOOK_URL: ${ALERTA_WEBHOOK_URL:-}
+      COLETA_HORARIO_LOCAL: ${COLETA_HORARIO_LOCAL:-05:00,08:00,11:00,15:00,18:00,23:00}
+      PORT: "8000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  test:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args:
+        INSTALL_DEV: "1"
+    working_dir: /app
+    command: ["python", "-m", "pytest", "-q"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-busca_preco}:${POSTGRES_PASSWORD:-dev-only-change-me}@postgres:5432/${POSTGRES_DB:-busca_preco}
+      DJANGO_DEBUG: "true"
+    volumes:
+      - ./tests:/app/tests:ro
+      - ./docker-compose.yml:/app/docker-compose.yml:ro
+      - ./.railway/railway.ts:/app/.railway/railway.ts:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      PORT: "3000"
+    ports:
+      - "${WEB_PORT:-13000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

@@ -1,0 +1,10 @@
+{
+  "versao": "2026-12-17.1",
+  "origem": "prompt v2, exemplos de consultas ainda não validados",
+  "remover_na_consulta": {
+    "confianca": ["flv", "rot"],
+    "atacadao": ["flv", "rot"],
+    "lider": [],
+    "pompeia": []
+  }
+}

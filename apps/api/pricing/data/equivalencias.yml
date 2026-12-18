@@ -1,0 +1,14 @@
+{
+  "versao": "2026-12-17.1",
+  "grupos": {
+    "sem_acucar": {"formas": ["s/ acucar", "sem acucar", "zero acucar", "0 acucar"], "origem": "prompt v2", "exemplo": "Sprite sem açúcar"},
+    "litro": {"formas": ["l", "lt", "lts", "litro", "litros"], "origem": "prompt v2", "exemplo": "2 litros"},
+    "gramas": {"formas": ["g", "gr", "grs", "gramas"], "origem": "prompt v2", "exemplo": "300 gramas"},
+    "quilo": {"formas": ["kg", "kgs", "quilo", "quilos"], "origem": "prompt v2", "exemplo": "1 quilo"},
+    "tradicional": {"formas": ["trad", "tradicional"], "origem": "prompt v2", "exemplo": "molho tradicional"},
+    "sache": {"formas": ["sc", "sache"], "origem": "prompt v2", "exemplo": "molho SC"},
+    "fatiado": {"formas": ["fat", "fatiado", "fatias"], "origem": "prompt v2", "exemplo": "queijo FAT"},
+    "lata": {"formas": ["lt", "lata"], "origem": "prompt v2", "exemplo": "cerveja LT"},
+    "long_neck": {"formas": ["l neck", "l.neck", "long neck"], "origem": "prompt v2", "exemplo": "Heineken L.NECK"}
+  }
+}

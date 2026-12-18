@@ -1,0 +1,3151 @@
+{
+  "cases": 314,
+  "positive_cases": 314,
+  "negative_cases": 0,
+  "automatic_cases": 204,
+  "candidate_recall": 0.9777070063694268,
+  "automatic_precision": 1.0,
+  "review_rate": 0.32802547770700635,
+  "results": [
+    {
+      "produto_erp": "1",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "103",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "103",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "1081",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "109024",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1093",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "11",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "110716",
+      "mercado": "pompeia-l02",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "11095",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11300",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "11300",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11367",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "114479",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11555",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11615",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11617",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11619",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "11983",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "12060",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "12136",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "125116",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "12752",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1276",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "129510",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "129510",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "13",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "13628",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "13767",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "13795",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "13797",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "138406",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "13896",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "14",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "141338",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "141345",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "144",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "1467",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1470",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1474",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1475",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "147507",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "147729",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "14884",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "15",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "15283",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "15284",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "15318",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "157308",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "157308",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "160",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "16001",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "161503",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1656",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "168052",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "168144",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "168403",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "17",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "17123",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "173",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "17372",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "17425",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "17465",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "1748",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "17763",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "17911",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "18",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "18170",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "18311",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "18373",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "18490",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "185721",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "18886",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "19075",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "19085",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "19116",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "192569",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "193474",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "193481",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "19394",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "193955",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "193955",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "197496",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200049",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200083",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200485",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200488",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200495",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200601",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200619",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200622",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200690",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200721",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "200721",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200778",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200851",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200859",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200863",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200879",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "200879",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200889",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200923",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200924",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200957",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200989",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "200993",
+      "mercado": "pompeia-l02",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201044",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201065",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201099",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201120",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201121",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201121",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201140",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201140",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201151",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201216",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201216",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201217",
+      "mercado": "pompeia-l02",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201249",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201249",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201252",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201266",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201332",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201496",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201496",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201512",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201521",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201634",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201634",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201721",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201792",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201792",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201895",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201895",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201896",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201904",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201904",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201927",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "201927",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "201953",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202045",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202192",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "20226",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "20227",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202366",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202521",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202742",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202744",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202753",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "202753",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202780",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202780",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "202970",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "203059",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "203331",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "203432",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "203432",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "203682",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "203772",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "203772",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204445",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204642",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204712",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204716",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204761",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204763",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204830",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "204830",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205048",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205231",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205267",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205267",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "20537",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205393",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "205393",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205413",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205511",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "205511",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205759",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "205759",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "206065",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "206627",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "206661",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "207074",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "20728",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "207440",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "207454",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "207602",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "207898",
+      "mercado": "pompeia-l02",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "208074",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "209662",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "209662",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "209866",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "209920",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "210345",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "210345",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "210356",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "210356",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "210638",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "214063",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "2145",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "21546",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "21623",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "21623",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "21808",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "218134",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "219148",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "219149",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "219149",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "22",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "220",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "222258",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "223082",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "223082",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "223141",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "223141",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "2252",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "2306",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "232",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "23246",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "232708",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "23334",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "233644",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "234474",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "235747",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "235747",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "2363",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "237963",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "24009",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "24173",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "24173",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "24463",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "2456",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "2509",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "2626",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "275",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "2879",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "307",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "31",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "3235",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "33",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "3322",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "348",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "35",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "36",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "360",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "3625",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "39703",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "42",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "46",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "471",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "505",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "51",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "58230",
+      "mercado": "lider-pompeia",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "58230",
+      "mercado": "pompeia-l02",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "588",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "59",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "598",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "6",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "60905",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "611",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "62",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "6296",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "63609",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "63845",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "70027",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "70027",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "70294",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "70294",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "70300",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "70300",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "708",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "71",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "72830",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "72847",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "72854",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "7696",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "8",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "80156",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "80156",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "80750",
+      "mercado": "lider-pompeia",
+      "layer": "B",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "80750",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "80767",
+      "mercado": "lider-pompeia",
+      "layer": "D",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "80767",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "82167",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "864",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    },
+    {
+      "produto_erp": "8648",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "865",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "888",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "900",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "91",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "915",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "918",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "919",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "919",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "920",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "920",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "921",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "925",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "925",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "928",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "928",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "929",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "933",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "934",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "947",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "950",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "9539",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "963",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "968",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "969",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": false,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "972",
+      "mercado": "lider-pompeia",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "975",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "982",
+      "mercado": "pompeia-l02",
+      "layer": "C",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": false,
+      "automatic": false
+    },
+    {
+      "produto_erp": "997",
+      "mercado": "pompeia-l02",
+      "layer": "A",
+      "positive": true,
+      "negative": false,
+      "retrieved": true,
+      "correct": true,
+      "automatic": true
+    }
+  ]
+}

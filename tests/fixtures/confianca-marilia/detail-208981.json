@@ -1,0 +1,19 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Bebida Láctea Uht Chocolate Toddynho Caixa 200ml",
+  "image": "http://www.confianca.com.br/ccstore/v1/images/?source=/file/v6572339198031005607/products/208981.1.jpg&height=300&width=300",
+  "description": "Bebida Láctea Uht Chocolate Toddynho Caixa 200ml",
+  "sku": "208981",
+  "productId": "208981",
+  "brand": "TODDYNHO",
+  "color": "",
+  "offers": {
+    "@type": "Offer",
+    "url": "http://www.confianca.com.br/marilia/p/bebida-lactea-uht-chocolate-toddynho-caixa-200ml/208981",
+    "price": 3.07,
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}

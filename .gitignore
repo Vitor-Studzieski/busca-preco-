@@ -1,0 +1,35 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+out/
+coverage/
+.pytest_cache/
+.ruff_cache/
+*.log
+playwright-report/
+test-results/
+
+
+.models/
+
+data/feeds/
+
+data/ofertas/
+
+data/leituras/
+
+# Local databases and generated files
+*.sqlite3-*
+*.tsbuildinfo
+exports/
+outputs/
+cotacao_*.csv
+
+# Local agent instructions
+AGENTS.md

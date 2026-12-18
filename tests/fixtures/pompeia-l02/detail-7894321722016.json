@@ -1,0 +1,26 @@
+{
+  "cod": 100,
+  "msg": "dados retornados corretamente.",
+  "return": {
+    "product": {
+      "sku": 201792,
+      "barcode": "7894321722016",
+      "is_controlled_sale": 1,
+      "is_kg": 0,
+      "imghash": "b5d12ad17014f2a61e471b2ce0b1e85da48bedb39",
+      "catid": 16,
+      "subcatid": 2,
+      "name": "ACHOCOLATADO TODDYNHO 200ML",
+      "price": 3.25,
+      "limit_quantity": 1014,
+      "cfg": {
+        "net_weight": 0.0,
+        "minimum_amount": 1.0,
+        "fractional_amount": 1.0
+      },
+      "is_sale": 1,
+      "offer": null
+    }
+  },
+  "error": null
+}

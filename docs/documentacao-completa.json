@@ -1,0 +1,761 @@
+{
+  "documento": {
+    "titulo": "Documentação técnica e funcional do Busca-Preço",
+    "versao": "2.0",
+    "data_da_revisao": "2026-12-17",
+    "idioma": "pt-BR",
+    "base": "Código e configuração presentes neste diretório na data da revisão; exemplos de sites vêm das fixtures locais e não atestam o estado atual dos sites.",
+    "resumo": "O sistema indexa catálogos por unidade, resolve vínculos localmente e coleta preços por chave confirmada. Cada rodada registra estados por produto e mercado."
+  },
+  "projeto": {
+    "objetivo": "Comparar o preço regular da Super Pompeia Loja 02 com supermercados da região, preservando a identidade exata do produto, a unidade de venda, a origem e o instante de cada leitura.",
+    "escopo": [
+      "Produtos mestre são compartilhados entre listas e identificados pelo código ERP; esse código não é EAN/GTIN e não deve ser enviado ao site como código de barras.",
+      "Cada produto tem um mapeamento independente para cada mercado e unidade. ID, SKU, URL, GTIN e preço de uma loja não são reaproveitados como identificadores de outra.",
+      "A lista inicial vem de data/imports/BUSCA_PRECO_369_Produtos_Comuns.txt, com 369 códigos ERP únicos segundo o README e o diagnóstico.",
+      "A aplicação oferece lista, importação, revisão de mapeamentos, comparação, busca unitária ao vivo, histórico, relatórios, operação e administração."
+    ],
+    "componentes": [
+      {
+        "nome": "web",
+        "tecnologia": "Next.js 16, React 19 e TypeScript",
+        "funcao": "Interface de compradores e administradores; encaminha /api/* para a API interna e consome JSON e Server-Sent Events.",
+        "codigo": [
+          "apps/web/components/workspace.tsx",
+          "apps/web/components/trading.tsx",
+          "apps/web/components/live-unitary-comparison.tsx",
+          "apps/web/lib/api.ts",
+          "apps/web/app/api/[...path]/route.ts"
+        ]
+      },
+      {
+        "nome": "api",
+        "tecnologia": "Python 3.13, Django 5.2, Django REST Framework",
+        "funcao": "Autenticação por sessão, cadastros, API JSON, regras de correspondência, comparação, relatórios e OpenAPI.",
+        "codigo": [
+          "apps/api/project/settings.py",
+          "apps/api/pricing/models.py",
+          "apps/api/pricing/views.py",
+          "apps/api/pricing/urls.py"
+        ]
+      },
+      {
+        "nome": "worker",
+        "tecnologia": "Comando Django com threads e fila no banco",
+        "funcao": "Reserva jobs de descoberta e coleta, consulta os conectores, valida resultados, grava histórico e preço atual.",
+        "codigo": [
+          "apps/api/pricing/worker.py",
+          "apps/api/pricing/management/commands/worker.py"
+        ]
+      },
+      {
+        "nome": "daily-scheduler",
+        "tecnologia": "Comando Django de execução contínua",
+        "funcao": "Lê a agenda a cada 30 segundos, cria ciclos diários, importa cadastro complementar modificado, envia resumo opcional e arquiva relatórios.",
+        "codigo": [
+          "apps/api/pricing/management/commands/daily_scheduler.py",
+          "apps/api/pricing/insights.py"
+        ]
+      },
+      {
+        "nome": "banco",
+        "tecnologia": "PostgreSQL 16 no Compose; SQLite como padrão local sem DATABASE_URL",
+        "funcao": "Produtos, mapeamentos, candidatos, fila, observações, preço atual, auditoria e agenda. PostgreSQL é o ambiente previsto para locks concorrentes da fila.",
+        "codigo": [
+          "docker-compose.yml",
+          "apps/api/project/settings.py",
+          "apps/api/pricing/models.py"
+        ]
+      },
+      {
+        "nome": "inference",
+        "tecnologia": "llama.cpp com Llama 3.2 1B local no Compose",
+        "funcao": "Pode sugerir termo e escolher um candidato já retornado; não gera IDs nem preços. A busca convencional continua quando o modelo falha.",
+        "codigo": [
+          "apps/api/pricing/generative.py",
+          "infra/model.sh",
+          "docker-compose.yml"
+        ]
+      },
+      {
+        "nome": "ofertas e backup",
+        "tecnologia": "Leitor local de encartes e pg_dump no Compose",
+        "funcao": "Ofertas são informação complementar, fora do preço oficial. O backup local grava e verifica cópias do PostgreSQL.",
+        "codigo": [
+          "infra/read_offers.py",
+          "infra/backup.sh",
+          "docker-compose.yml"
+        ]
+      }
+    ],
+    "diretorios": {
+      "apps/api": "Backend, conectores, fila e regras de domínio.",
+      "apps/web": "Interface e proxy da API.",
+      "packages/api-client": "Tipos TypeScript gerados do OpenAPI e contratos manuais.",
+      "data/imports": "Lista TXT inicial.",
+      "data/feeds": "Montagem para arquivos autorizados, incluindo o catálogo JSON do Tauste e cadastro CSV complementar.",
+      "data/ofertas e data/leituras": "Entradas locais de encartes e saída JSON indicativa do leitor.",
+      "tests/fixtures": "Amostras locais de respostas observadas dos mercados.",
+      "docs": "Guias de arquitetura, operação, conectores, diagnóstico e este documento.",
+      "infra e .railway": "Imagens, scripts de operação e descrição de implantação."
+    },
+    "perfis_e_acesso": {
+      "perfis": [
+        "comprador",
+        "administrador",
+        "programador"
+      ],
+      "autenticacao": "Sessão Django com cookie, token CSRF para métodos de escrita e permissões por endpoint. A API exige usuário autenticado por padrão; healthz, readyz, CSRF e login são exceções explícitas.",
+      "exemplos_de_restricao": [
+        "Saúde de mercados, auditoria e configuração da agenda exigem administrador ou programador.",
+        "Coleta global via POST /api/v1/execucoes/ exige programador.",
+        "Busca unitária ao vivo tem limite de 30 requisições por hora por escopo."
+      ]
+    },
+    "telas": [
+      "Comparação unitária",
+      "Visão geral das listas",
+      "Comparação por lista",
+      "Oportunidades",
+      "Promoções",
+      "Histórico",
+      "Relatórios",
+      "Alertas",
+      "Central de coletas",
+      "Revisão de mapeamentos",
+      "Listas e importação",
+      "Mercados",
+      "Administração"
+    ]
+  },
+  "modelo_de_dados": {
+    "produto_e_lista": {
+      "MasterProduct": "Cadastro mestre com erp_code único, descrição, marca, medida, embalagem, variantes, prioridade, sinônimos e metadados comerciais.",
+      "ProductEAN": "GTIN validado pelo dígito verificador e normalizado para 14 dígitos; único no banco.",
+      "ProductList_e_ListItem": "Uma lista contém itens ordenados; o mesmo produto mestre pode aparecer em várias listas sem duplicar o preço coletado."
+    },
+    "mercado_e_identidade": {
+      "Retailer": "Mercado e unidade, URL base, chave de conector, flags active/verified/is_reference e public_config JSON com região ou loja.",
+      "Mapping": "Relação única entre produto mestre e mercado; guarda status, ID externo, SKU, GTIN, URL, nome de catálogo, método de confirmação e evidence JSON.",
+      "MappingCandidate": "Resultado da descoberta: identidade, preço visto na busca quando disponível, score, vetos, razões e evidence JSON. Não é preço oficial.",
+      "status_de_mapping": [
+        "sem_correspondencia",
+        "candidato",
+        "confirmado",
+        "nao_vendido",
+        "divergente",
+        "rejeitado"
+      ],
+      "metodos_de_mapping": [
+        "gtin",
+        "automatico",
+        "manual",
+        "url_colada",
+        "importado"
+      ],
+      "regra_de_chave": "Um mapeamento confirmado precisa ter ID externo, SKU ou URL; só ele pode iniciar a coleta oficial."
+    },
+    "coleta_e_preco": {
+      "CollectionRun": "Execução de lista, descoberta, agenda ou coleta global; contém status, totais, cobertura e chave de idempotência.",
+      "CollectionJob": "Unidade de trabalho mapear ou coletar, com prioridade, tentativas, lease, próxima tentativa, estado e erro.",
+      "PriceObservation": "Registro histórico de preço regular, promocional, clube, ofertas por quantidade, unidade, disponibilidade, instante, URL e status.",
+      "CurrentPrice": "Ponteiro de um mapeamento para a última observação bem-sucedida, usado após as validações de comparabilidade.",
+      "RetailerNetworkState": "Pausa por rede, último HTTP, erro e última coleta bem-sucedida.",
+      "CollectionEvent_e_AuditLog": "Eventos técnicos de coleta e trilha de alterações de usuários e automações.",
+      "status_de_job": [
+        "na_fila",
+        "reservado",
+        "retentar",
+        "concluido",
+        "falhou",
+        "adiado"
+      ],
+      "status_de_observacao": [
+        "sucesso",
+        "sem_preco",
+        "erro",
+        "limitado",
+        "divergente"
+      ]
+    },
+    "demais_registros": "AutomationPlan guarda a agenda; DailyReport guarda planilhas diárias; LoginThrottle protege o login.",
+    "catalogo_e_rodadas": [
+      "CatalogItem",
+      "CatalogSyncRun",
+      "MatchAttempt",
+      "CellState",
+      "ConnectorHealth",
+      "HostRateLimit",
+      "MatchLabel"
+    ]
+  },
+  "fluxo_principal": [
+    {
+      "passo": 1,
+      "nome": "Entrada do produto",
+      "descricao": "import_product_list lê o TXT inicial; a interface também aceita CSV/XLSX com código ERP e descrição. A confirmação de importação cria produtos, itens e mapeamentos por mercado e agenda descoberta. Cadastro complementar CSV pode acrescentar EAN, marca, categoria, prioridade e sinônimos."
+    },
+    {
+      "passo": 2,
+      "nome": "Descoberta",
+      "descricao": "O worker consulta CatalogIndex primeiro. Para vínculos não resolvidos, complementa com buscas públicas e registra os candidatos. CatalogSyncRun conserva a posição de sincronização."
+    },
+    {
+      "passo": 3,
+      "nome": "Vínculo",
+      "descricao": "O matcher recupera candidatos por GTIN e similaridade, aplica vetos de identidade e registra a decisão em MatchAttempt. Ambiguidades seguem para revisão."
+    },
+    {
+      "passo": 4,
+      "nome": "Coleta direta",
+      "descricao": "Um job coletar lê o detalhe/ID/SKU/URL do vínculo confirmado. O worker compara a identidade retornada com o cadastro e o vínculo, valida preço regular positivo e unidade, e então grava PriceObservation e atualiza CurrentPrice."
+    },
+    {
+      "passo": 5,
+      "nome": "Comparação",
+      "descricao": "A API aceita preço oficial apenas de observação bem-sucedida, recente, disponível e ligada a um mapeamento confirmado com identidade compatível. Calcula a diferença com o preço regular da Super Pompeia Loja 02."
+    }
+  ],
+  "busca_de_precos_nos_sites": {
+    "modalidades": {
+      "descoberta_persistida": "Executada pelo worker para produtos de listas. Busca candidatos, armazena MappingCandidate e tenta confirmar um vínculo. O campo observed_price é apenas o valor visto na busca.",
+      "coleta_oficial": "Executada pelo worker por chave confirmada. Obtém PriceQuote do detalhe ou fonte autorizada, valida novamente e grava PriceObservation/CurrentPrice.",
+      "busca_unitaria_ao_vivo": "GET /api/v1/busca/ao-vivo/ transmite resultados do índice e complementos ao vivo por SSE. Não grava preços oficiais."
+    },
+    "contrato_interno_do_conector": {
+      "search_candidates": "Recebe Retailer, termo e limite; devolve lista de Candidate com external_id, external_sku, external_gtin, name, brand, measure, product_url, observed_price opcional e evidence JSON.",
+      "collect_by_key": "Recebe Retailer e Mapping confirmado; devolve PriceQuote com identidade, regular_price, promotional_price, club_price, sale_unit, availability, product_url, quantity_offer e evidence JSON.",
+      "exemplo_candidate_normalizado": {
+        "external_id": "201792",
+        "external_sku": "201792",
+        "external_gtin": "07894321722016",
+        "name": "ACHOCOLATADO TODDYNHO 200ML",
+        "brand": "",
+        "measure": "",
+        "product_url": "",
+        "observed_price": "3.25",
+        "evidence": {
+          "identity_source": "findProduct",
+          "store_id": "897",
+          "barcode": "7894321722016"
+        }
+      },
+      "nota_do_exemplo": "O Candidate acima ilustra a normalização da fixture da Pompéia; Decimal é representado como texto aqui."
+    },
+    "formacao_dos_termos": [
+      "O índice local é consultado por descrição, marca, aliases e GTIN validado.",
+      "A busca complementar usa termos normalizados e nomes confirmados. Resultado vazio não comprova ausência.",
+      "Os limites de páginas dos conectores de busca podem restringir o recall. Sincronizações por termos registram cobertura parcial."
+    ],
+    "seguranca_e_limites_http": "SafeHTTPClient valida HTTPS, hosts, DNS, redirects, robots.txt e limites de resposta. A cadência e as pausas são persistidas no banco.",
+    "mercados": [
+      {
+        "slug": "pompeia-l02",
+        "nome": "Super Pompeia, Loja 02",
+        "tipo_da_fonte": "API pública JSON",
+        "contexto_obrigatorio": {
+          "unit_id": "897",
+          "city": "Pompéia",
+          "zip_code": "17580-000",
+          "host": "onlinesim.com.br"
+        },
+        "descoberta": "Confere /group/v1.04/init com cabeçalhos da loja; envia POST /user/v1.04/findProduct com {\"name\": termo}. Aceita envelope cod=100 e lê return.products e return.offers_elf. Exige SKU, barcode numérico e nome; deduplica por SKU. O preço da busca vai para observed_price.",
+        "coleta": "Confere o contexto novamente e lê GET /user/v1.03/productdetails/{barcode}. Se o vínculo só tem SKU, procura barcode único para o mesmo SKU antes do detalhe. Valida SKU, barcode e GTIN contra o vínculo. product.price é regular; oferta ativa pode virar promoção, clube ou oferta por quantidade conforme a estrutura offer.",
+        "json_de_busca_reduzido_da_fixture": {
+          "cod": 100,
+          "return": {
+            "products": [
+              {
+                "sku": 201792,
+                "barcode": "7894321722016",
+                "name": "ACHOCOLATADO TODDYNHO 200ML",
+                "price": 3.25
+              }
+            ],
+            "offers_elf": []
+          }
+        },
+        "fixture": [
+          "tests/fixtures/pompeia-l02/init-897.json",
+          "tests/fixtures/pompeia-l02/search-toddynho-897.json",
+          "tests/fixtures/pompeia-l02/detail-7894321722016.json"
+        ]
+      },
+      {
+        "slug": "lider-pompeia e lider-herculandia",
+        "nome": "Super Líder, lojas /1 e /2",
+        "tipo_da_fonte": "Busca e detalhe HTML; dados de produto em estado JSON do Next.js embutido no HTML",
+        "contexto_obrigatorio": {
+          "store_path": [
+            "/1",
+            "/2"
+          ],
+          "host": "www.smlider.com.br"
+        },
+        "descoberta": "O sitemap da unidade fornece itens provisórios. Na ausência do mapa, a busca paginada por termos alimenta o índice com cursor e cadência compartilhada. O detalhe é revalidado antes de gravar preços.",
+        "coleta": "Abre a URL de produto da mesma unidade; extrai EcommerceProduct do estado self.__next_f.push. Confere modelId da URL, nome, preço positivo e loja. price é regular; priceWithDiscount inferior é promocional; stock indica disponibilidade; wholesale permanece oferta por quantidade. O id de comércio retornado fica apenas na evidência, separado de modelId.",
+        "json_interno_reduzido": {
+          "__typename": "EcommerceProduct",
+          "modelId": 147608,
+          "code": "00117913",
+          "name": "Achocolatado Toddynho 200 ml",
+          "price": 2.99
+        },
+        "nota_do_exemplo": "Objeto ilustrativo com campos lidos pelo parser; a resposta HTTP real é HTML, não este JSON isolado.",
+        "fixture": [
+          "tests/fixtures/lider-pompeia/search-001-201792.html",
+          "tests/fixtures/lider-pompeia/product-147608.html",
+          "tests/fixtures/lider-herculandia/search-001-201792.html",
+          "tests/fixtures/lider-herculandia/product-147608.html"
+        ]
+      },
+      {
+        "slug": "confianca-marilia",
+        "nome": "Confiança, Marília",
+        "tipo_da_fonte": "HTML com JSON-LD schema.org embutido",
+        "contexto_obrigatorio": {
+          "site": "ConfiancaEsmeralda",
+          "price_list": "DefaultPriceListEsmeralda",
+          "host": "www.confianca.com.br"
+        },
+        "descoberta": "GET /marilia/search?Ntt={termo}&Nrpp=16&page={pagina}. Exige marcadores da unidade e extrai Product de blocos script JSON-LD. Confere URL /marilia/p/{slug}/{id}, SKU, nome e oferta. Pagina até 10 páginas quando o limite pedido é maior que 16; deduplica por ID.",
+        "coleta": "Abre a URL confirmada, mantém o caminho, confere o JSON-LD do mesmo ID, SKU e GTIN quando presentes. offers.price positivo é preço regular e offers.availability informa estoque. Para produto vendido por kg, pode confrontar o preço por kg visível no HTML com o preço da embalagem e gravar a unidade kg.",
+        "json_ld_reduzido_da_fixture": {
+          "@type": "Product",
+          "name": "Bebida Láctea Uht Chocolate Toddynho Caixa 200ml",
+          "sku": "208981",
+          "offers": {
+            "price": "3.07",
+            "availability": "https://schema.org/InStock",
+            "url": "https://www.confianca.com.br/marilia/p/bebida-lactea-uht-chocolate-toddynho-caixa-200ml/208981"
+          }
+        },
+        "fixture": [
+          "tests/fixtures/confianca-marilia/search-toddynho.json",
+          "tests/fixtures/confianca-marilia/detail-208981.json"
+        ]
+      },
+      {
+        "slug": "atacadao-marilia",
+        "nome": "Atacadão, Marília",
+        "tipo_da_fonte": "API pública GraphQL que devolve JSON",
+        "contexto_obrigatorio": {
+          "seller": "atacadaobr630",
+          "sales_channel": "1",
+          "postal_code": "17507-650",
+          "region_id": "v2.204F50363558023C62BD34905DEC53C2"
+        },
+        "descoberta": "GET /api/graphql com operationName=ProductsQuery e variables JSON codificado na query string: first, after, sort=score_desc, term e selectedFacets region-id/channel/locale. Lê data.search.products.edges[].node. Só aceita oferta do seller configurado com minQuantity <= 1 e preço positivo; oferta para 3 ou mais fica separada.",
+        "coleta": "Pesquisa sku.id:{SKU} e tenta nome como alternativa; percorre páginas até localizar o ID confirmado. Revalida ID, SKU, seller e preço da oferta unitária. regular_price usa listPrice quando este é maior ou igual ao price; price menor que listPrice vira promoção. Ofertas de quantidade permanecem em quantity_offer.",
+        "variables_reduzidas": {
+          "first": 50,
+          "after": "0",
+          "sort": "score_desc",
+          "term": "Toddynho",
+          "selectedFacets": [
+            {
+              "key": "channel",
+              "value": "{\"salesChannel\":\"1\",\"seller\":\"atacadaobr630\",\"regionId\":\"v2.204F50363558023C62BD34905DEC53C2\"}"
+            },
+            {
+              "key": "locale",
+              "value": "pt-BR"
+            }
+          ]
+        },
+        "nota_das_variables": "O código também inclui a faceta region-id com valor Base64 de SW#atacadaobr630; o objeto mostrado é reduzido para leitura.",
+        "json_de_ofertas_reduzido_da_fixture": {
+          "id": "23204",
+          "sku": "23204",
+          "name": "Bebida Láctea Toddynho Chocolate 200ml",
+          "offers": {
+            "offers": [
+              {
+                "price": 2.99,
+                "listPrice": 2.99,
+                "minQuantity": 1,
+                "seller": {
+                  "identifier": "atacadaobr630"
+                }
+              },
+              {
+                "price": 2.79,
+                "listPrice": 2.79,
+                "minQuantity": 3,
+                "seller": {
+                  "identifier": "atacadaobr630"
+                }
+              }
+            ]
+          }
+        },
+        "fixture": [
+          "tests/fixtures/atacadao-marilia/region-17507-650.json",
+          "tests/fixtures/atacadao-marilia/search-toddynho.json",
+          "tests/fixtures/atacadao-marilia/detail-23204.json"
+        ]
+      },
+      {
+        "slug": "tauste-marilia",
+        "nome": "Tauste, Marília",
+        "tipo_da_fonte": "Feed JSON autorizado",
+        "contexto_obrigatorio": {
+          "store": "tauste-marilia",
+          "store_path": "/marilia"
+        },
+        "modo_feed": "TAUSTE_MODE=feed seleciona o feed TAUSTE_FEED. A validação verifica unidade, data, validade, IDs e preço regular positivo. Fonte ausente ou vencida impede a coleta.",
+        "busca_unitaria": "Consulta o catálogo autorizado e informa a ausência ou invalidez do feed.",
+        "json_do_feed_ilustrativo": {
+          "store": "tauste-marilia",
+          "observed_at": "2026-12-17T12:00:00-03:00",
+          "products": [
+            {
+              "id": "123",
+              "sku": "789",
+              "name": "Produto de exemplo 1L",
+              "unit": "unidade",
+              "regular_price": "4.59",
+              "available": true
+            }
+          ]
+        },
+        "nota_do_exemplo": "Dados fictícios. observed_at precisa ser recente na hora da leitura. GTIN válido é opcional por produto.",
+        "fixture": [
+          "tests/fixtures/tauste-marilia/search-001-201792.html",
+          "tests/fixtures/tauste-marilia/search-toddynho-normalized.html",
+          "tests/fixtures/tauste-marilia/product-56581.html"
+        ],
+        "documento_especifico": "docs/tauste.md"
+      }
+    ],
+    "validacao_e_persistencia": [
+      "normalize_gtin aceita comprimentos 8, 12, 13 e 14, verifica dígito e preenche até 14 dígitos; o código ERP não passa por essa transformação.",
+      "hard_match_veto rejeita incompatibilidades explícitas de marca, medida, quantidade por embalagem, dimensões e formato de embalagem.",
+      "assess_candidate também confere idade do candidato, produto e mercado, medida, versão protegida, identidade do nome e propriedade do GTIN. A similaridade textual gera score para ordenar, mas uma correspondência ambígua não é confirmada.",
+      "A coleta revalida o nome do catálogo e do detalhe, ID, SKU, GTIN, medida, unidade de venda e disponibilidade. Divergência de identidade retira CurrentPrice da comparação e marca o vínculo como divergente.",
+      "Preço regular precisa ser positivo. Uma variação de pelo menos 40% contra a leitura anterior exige uma segunda leitura idêntica; no feed Tauste exige nova edição com instante posterior. Falha temporária não substitui a observação anterior.",
+      "CurrentPrice só aponta para PriceObservation de status sucesso. A comparação ainda exige validade padrão de 24 horas e disponibilidade diferente de indisponivel."
+    ],
+    "retentativa_e_falhas": {
+      "lease": "Job reservado por cinco minutos; lease vencido volta para retentativa.",
+      "tentativas": "Até seis tentativas para erros retryable, com backoff 15, 30, 60, 120 e 240 segundos entre tentativas conforme o número de falhas.",
+      "acesso_limitado": "401/403/405 registram pausa de seis horas; 429 de 30 minutos. O job que recebe o erro é adiado e o evento registra a causa. O bloqueio de novos jobs consulta essa pausa para os conectores diferentes de Tauste.",
+      "formato_ou_contexto": "Formato alterado, unidade errada e chaves divergentes geram falha ou divergência explícita; não são interpretados como preço zero nem como produto não vendido.",
+      "busca_vazia": "Preserva mapeamento pendente para novo ciclo. nao_vendido é decisão manual."
+    }
+  },
+  "json_da_api": {
+    "base": "/api/v1/",
+    "openapi": [
+      "/api/schema/",
+      "/api/docs/"
+    ],
+    "rotas_centrais": [
+      {
+        "metodo": "GET",
+        "rota": "busca/?q={texto}",
+        "retorno": "JSON único com query, count e results de produtos já cadastrados e células de comparação; não consulta sites nessa requisição; limite de 20 produtos."
+      },
+      {
+        "metodo": "GET",
+        "rota": "busca/ao-vivo/?q={texto}&todos_tamanhos=0|1",
+        "retorno": "text/event-stream, com eventos market e done; cada campo data é JSON. Consulta sites/feed na hora e não persiste preço."
+      },
+      {
+        "metodo": "GET",
+        "rota": "listas/{id}/comparacao/",
+        "retorno": "JSON com list_id, retailers, count e results; cada linha tem produto, state, referência e células por mercado."
+      },
+      {
+        "metodo": "POST",
+        "rota": "listas/{id}/atualizar/",
+        "retorno": "202 e CollectionRun JSON; agenda coleta de mapeamentos confirmados da lista."
+      },
+      {
+        "metodo": "POST",
+        "rota": "listas/{id}/mapear/",
+        "retorno": "202 e CollectionRun JSON; agenda descoberta dos itens da lista."
+      },
+      {
+        "metodo": "GET",
+        "rota": "mapeamentos/?lista={id}&mercado={slug}&pendencias=true",
+        "retorno": "Página JSON de mapeamentos para revisão."
+      },
+      {
+        "metodo": "GET",
+        "rota": "mapeamentos/{id}/candidatos/",
+        "retorno": "Lista JSON de candidatos não descartados."
+      },
+      {
+        "metodo": "POST",
+        "rota": "mapeamentos/{id}/confirmar/",
+        "corpo": {
+          "candidate_id": 1
+        },
+        "retorno": "Mapping JSON; limpa CurrentPrice. A ação da API não cria job de coleta imediatamente; use atualizar ou aguarde o próximo ciclo."
+      },
+      {
+        "metodo": "POST",
+        "rota": "mapeamentos/{id}/rejeitar/",
+        "corpo": {
+          "candidate_id": 1
+        },
+        "retorno": "JSON com status rejeitado e candidate_id."
+      },
+      {
+        "metodo": "POST",
+        "rota": "mapeamentos/{id}/nao-vendido/",
+        "retorno": "Mapping JSON sem preço atual."
+      },
+      {
+        "metodo": "POST",
+        "rota": "mapeamentos/colar-url/",
+        "corpo": {
+          "product_id": 1,
+          "retailer_id": 1,
+          "url": "https://exemplo-permitido/produto"
+        },
+        "retorno": "202 e candidato lido da URL; a URL é validada por domínio e unidade."
+      },
+      {
+        "metodo": "GET",
+        "rota": "execucoes/{id}/progresso/",
+        "retorno": "SSE com JSON de status, completed, total e coverage_by_retailer."
+      },
+      {
+        "metodo": "GET",
+        "rota": "saude/mercados/",
+        "retorno": "JSON de cobertura, falhas, pausa e última coleta por mercado; exige perfil administrativo."
+      }
+    ],
+    "demais_rotas": [
+      "auth/csrf/, auth/login/, auth/logout/, auth/me/, auth/password/",
+      "usuarios/, mercados/, produtos/, listas/, listas/{id}/itens/",
+      "listas/importar/previa/ e listas/importar/confirmar/",
+      "mapeamentos/{id}/desfazer/, mapeamentos/confirmar-em-lote/previa/ e mapeamentos/confirmar-em-lote/",
+      "execucoes/, execucoes/{id}/eventos/, auditoria/",
+      "listas/{id}/exportar/?formato=csv|xlsx, listas/{id}/historico/, relatorios/{id}/",
+      "operacao/, operacao/agenda/, operacao/catalogo/, operacao/ofertas/, operacao/testar/{id}/",
+      "healthz/ e readyz/"
+    ],
+    "evento_sse_market_exemplo": {
+      "retailer": {
+        "id": 1,
+        "slug": "pompeia-l02",
+        "name": "Super Pompeia, Loja 02",
+        "network": "Super Pompeia",
+        "unit": "Pompéia Loja 02",
+        "base_url": "https://onlinesim.com.br/pompeia/",
+        "connector_key": "pompeia",
+        "active": true,
+        "verified": true,
+        "order": 0,
+        "is_reference": true,
+        "public_config": {
+          "unit_id": "897"
+        },
+        "checked_at": null
+      },
+      "state": "encontrado",
+      "searched_term": "toddynho 200ml",
+      "message": "",
+      "candidates": [
+        {
+          "external_id": "201792",
+          "external_sku": "201792",
+          "external_gtin": "07894321722016",
+          "name": "ACHOCOLATADO TODDYNHO 200ML",
+          "brand": "",
+          "measure": "",
+          "product_url": "",
+          "observed_price": "3.25",
+          "evidence": {
+            "identity_source": "findProduct",
+            "store_id": "897"
+          }
+        }
+      ]
+    },
+    "evento_sse_linhas_exemplo": [
+      "event: market",
+      "data: {objeto JSON do evento_sse_market_exemplo}",
+      "",
+      "event: done",
+      "data: {\"query\":\"toddynho 200ml\",\"user_id\":1}",
+      ""
+    ],
+    "evento_sse_notas": "Cada evento termina com linha vazia. A ordem dos eventos market depende da conclusão de cada consulta. Erros de mercado também são eventos market, com state, message e candidates vazio.",
+    "celula_de_comparacao_exemplo_parcial": {
+      "mapping_status": "confirmado",
+      "external_id": "201792",
+      "external_sku": "201792",
+      "current_price": {
+        "id": 10,
+        "observed_at": "2026-12-17T12:00:00-03:00",
+        "regular_price": 3.25,
+        "promotional_price": null,
+        "club_price": null,
+        "quantity_offer": [],
+        "sale_unit": "unidade",
+        "price_per_measure": null,
+        "availability": "",
+        "catalog_name": "ACHOCOLATADO TODDYNHO 200ML",
+        "product_url": "",
+        "status": "sucesso"
+      },
+      "search_candidate": null,
+      "candidate_count": 0,
+      "state": "comparavel",
+      "difference": null,
+      "difference_percent": null
+    },
+    "semantica_da_celula": "current_price contém uma observação oficial validada; search_candidate contém apenas preço provisório de busca única e recente. O objeto completo da célula também inclui retailer. Um preço provisório não gera difference nem difference_percent.",
+    "tipos_numericos": "No SSE, json.dumps(default=str) transforma Decimal em texto, por exemplo \"3.25\". Na resposta de comparação, _serialize_cell entrega Decimal ao renderer JSON do DRF, que produz número, por exemplo 3.25. Serializers de modelos podem usar texto para DecimalField.",
+    "estados_de_celula": [
+      "comparavel",
+      "preco_provisorio",
+      "revisar_mapeamento",
+      "pendente_mapeamento",
+      "aguardando_coleta",
+      "desatualizado",
+      "indisponivel",
+      "nao_vendido",
+      "revisar"
+    ],
+    "erro_json_exemplo": {
+      "error": {
+        "code": "validation_error",
+        "message": "Confira os campos enviados.",
+        "details": {}
+      }
+    },
+    "rotas_catalogo": [
+      "GET /api/v1/catalogo/?mercado=&q=",
+      "POST /api/v1/catalogo/sincronizar/{mercado}/",
+      "GET /api/v1/listas/{id}/cobertura/",
+      "GET /api/v1/listas/{id}/celulas/?estado=",
+      "GET /api/v1/saude/conectores/",
+      "POST /api/v1/saude/mercados/"
+    ]
+  },
+  "comparacao_e_relatorios": {
+    "regra": "A referência é o preço regular válido da Super Pompeia Loja 02. Para cada concorrente com unidade de venda igual: difference = preco_referencia - preco_concorrente; difference_percent = difference / preco_concorrente * 100. Valor positivo indica Pompeia mais cara.",
+    "preco_provisorio": "Um candidato de busca com preço positivo, recente, único e identidade exata pode aparecer separadamente como search_candidate e estado preco_provisorio. Não entra no cálculo da diferença nem substitui CurrentPrice.",
+    "indisponibilidade": "Uma observação recente com availability=indisponivel pode ser mostrada com estado indisponivel, mas fica fora da comparação numérica.",
+    "saida": "Exportação por lista em CSV ou XLSX; modos geral, promocoes, oportunidades, semana e historico. Histórico por lista retorna última leitura válida de cada dia local. O agendador arquiva planilha diária de listas ativas.",
+    "ofertas_complementares": "O serviço de encartes produz data/leituras/offers.json, exposto por operacao/ofertas/. Esses valores são indicativos e não alimentam CurrentPrice."
+  },
+  "execucao": {
+    "requisitos": [
+      "Python 3.13",
+      "Node.js 22 e npm",
+      "uv",
+      "Docker Compose para a pilha completa com PostgreSQL"
+    ],
+    "primeira_execucao_local": [
+      "cp .env.example .env",
+      "uv sync",
+      "npm ci",
+      "npm run api:migrate",
+      "uv run python apps/api/manage.py seed_markets",
+      "npm run api:import-list",
+      "uv run python apps/api/manage.py runserver 8000",
+      "npm run web:dev",
+      "npm run api:worker"
+    ],
+    "pilha_compose": [
+      "sh infra/model.sh",
+      "docker compose up --build -d"
+    ],
+    "enderecos_compose": {
+      "web": "http://localhost:13000",
+      "api": "http://localhost:18000",
+      "openapi": "http://localhost:18000/api/docs/"
+    },
+    "comandos_de_verificacao": [
+      "npm run api:check",
+      "npm run api:lint",
+      "npm run api:test",
+      "npm run api:schema",
+      "npm run api:types",
+      "npm run web:lint",
+      "npm run web:build"
+    ],
+    "agenda_padrao": [
+      {
+        "hora_local": "05:00",
+        "modo": "full"
+      },
+      {
+        "hora_local": "08:00",
+        "modo": "retry"
+      },
+      {
+        "hora_local": "11:00",
+        "modo": "prices"
+      },
+      {
+        "hora_local": "15:00",
+        "modo": "prices"
+      },
+      {
+        "hora_local": "18:00",
+        "modo": "prices"
+      },
+      {
+        "hora_local": "23:00",
+        "modo": "discover"
+      }
+    ],
+    "modos": {
+      "full": "coleta confirmados e descobre pendências",
+      "prices": "coleta confirmados",
+      "discover": "descobre pendências e divergentes",
+      "retry": "repete preços sem leitura nas últimas 3 horas e descobertas com falha/adiadas nas últimas 4 horas"
+    },
+    "configuracoes_relevantes": {
+      "DATABASE_URL": "PostgreSQL; sem valor usa local.sqlite3",
+      "PRICING_STALE_PRICE_HOURS": "Validade da observação, padrão 24",
+      "COLETA_INTERVALO_MIN_POR_HOST_SEGUNDOS": "Intervalo HTTP por host, padrão 0.35",
+      "COLETA_HORARIO_LOCAL": "Horários do agendador; pode ser substituído por agenda no banco",
+      "BUSCA_LLM_URL": "Endpoint local opcional para termos e seleção de candidatos",
+      "TAUSTE_FEED": "Caminho do catálogo JSON autorizado, padrão /feeds/tauste-marilia.json",
+      "API_INTERNAL_URL": "Destino do proxy web",
+      "TAUSTE_MODE": "feed é a modalidade explícita para o Tauste"
+    },
+    "implantacao": "docker-compose.yml descreve o ambiente local completo. .railway/railway.ts descreve serviços para Railway; o README informa que o projeto ainda não foi vinculado ou implantado em uma conta Railway.",
+    "variaveis_de_ambiente": {}
+  },
+  "pontos_de_atencao_do_codigo_atual": [
+    "Tauste utiliza exclusivamente feed autorizado e exige arquivo vigente em cada serviço.",
+    "A validação de conectores exige contexto regional e respeita robots.txt e pausas HTTP.",
+    "A confirmação manual agenda coleta direta. Preços de busca são apenas evidência.",
+    "A sincronização por termos é parcial em relação ao catálogo integral. Um mapa ausente exige busca complementar.",
+    "A precisão do benchmark depende da qualidade e diversidade dos rótulos."
+  ],
+  "fontes_do_codigo": [
+    "README.md",
+    "docs/arquitetura.md",
+    "docs/conectores.md",
+    "docs/diagnostico.md",
+    "docs/operacao-comercial.md",
+    "docs/runbook.md",
+    "docs/tauste.md",
+    "apps/api/pricing/connectors/base.py",
+    "apps/api/pricing/connectors/http.py",
+    "apps/api/pricing/connectors/browser.py",
+    "apps/api/pricing/connectors/retailers.py",
+    "apps/api/pricing/connectors/tauste_feed.py",
+    "apps/api/pricing/worker.py",
+    "apps/api/pricing/comparison.py",
+    "apps/api/pricing/auto_mapping.py",
+    "apps/api/pricing/normalization.py",
+    "apps/api/pricing/views.py",
+    "apps/api/pricing/urls.py",
+    "apps/api/pricing/management/commands/daily_scheduler.py",
+    "apps/api/pricing/management/commands/seed_markets.py",
+    "apps/web/components/live-unitary-comparison.tsx",
+    "apps/web/lib/api.ts",
+    "docker-compose.yml"
+  ]
+}
